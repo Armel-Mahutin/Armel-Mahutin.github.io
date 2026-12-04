@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Armel Kanhonou · Portfolio</title>
+<meta name="description" content="Armel Mahutin KANHONOU, épidémiologiste et data scientist en santé : climat et santé, surveillance épidémiologique, modélisation statistique sous R et Python. Projets, méthodes, codes et CV.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://armel-mahutin.github.io/">
+<meta property="og:title" content="Armel Mahutin KANHONOU · Épidémiologiste et data scientist en santé">
+<meta property="og:description" content="Globe interactif de mes travaux, méthodes et codes R et Python, projets reproductibles et CV.">
+<meta property="og:image" content="https://armel-mahutin.github.io/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://armel-mahutin.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: professionnel et posé, sur le modèle d'un portfolio de statisticien en cartes.
+   IDEA: une fiche de présentation en sections-cartes, avec un atlas des lieux d'intervention.
+   PICTURE: bandeau d'en-tête avec photo cerclée, puis le globe interactif dans la carte « Interventions ».
+   COLOUR and TYPE: sarcelle douce #2d5c63 dominante, sable #d4b483 en accent, fond brume #f2f6f6 ; Inter partout, JetBrains Mono pour le code.
+   LAYOUT: en-tête, barre de navigation en pilule, cartes empilées : profil, interventions, expériences, méthodes, compétences, formation, engagement, contact. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f6f6,#0e1618);--card:light-dark(#ffffff,#152024);--ink:light-dark(#14262b,#e3ecee);--soft:light-dark(#3d555c,#a9bec2);--mut:light-dark(#5f757b,#8fa5aa);
+--line:light-dark(#e1e9ea,#24353a);--tint:light-dark(#f4f8f8,#1a282c);--tint2:light-dark(#e7f0f0,#1f3135);
+--primary:light-dark(#2d5c63,#8cc3c3);--primary2:light-dark(#4f8a8f,#6aa7a9);--accent:#d4b483;--accentsoft:light-dark(#f6edde,#3a3326);
+--hero1:#24494f;--hero2:#3f7a80;--pin:#d9886c;
+--sea:light-dark(#e6eff1,#17262b);--sea2:light-dark(#d2e2e7,#1d3036);--land:light-dark(#cbdad4,#2e4248);--hit:light-dark(#8fbcb3,#4f8a86);--grat:light-dark(#c5d6db88,#ffffff14);
+--codebg:light-dark(#f3f7f7,#0b1214)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans SC","Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{margin:0;line-height:1.15;text-wrap:balance}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+html{scroll-padding-top:90px;scroll-behavior:smooth}pre{overflow-x:auto}code{overflow-wrap:anywhere}
+.ic{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.container{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:52px 0 76px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;top:-35%;right:-8%;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,#d4b48326,transparent 70%);pointer-events:none}
+.hero-content{display:flex;align-items:center;gap:40px;flex-wrap:nowrap;position:relative;z-index:1}
+.hero-content>div{flex:1}.avatar{flex:none;width:168px;height:168px;border-radius:50%;border:4px solid var(--accent);object-fit:cover;background:#fff;box-shadow:0 18px 30px -10px #0008}
+.hero h1{font-size:clamp(32px,4.4vw,46px);font-weight:800;letter-spacing:-.02em}
+.sub{font-size:19px;font-weight:500;color:#f3e3c4;margin:8px 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hero p{margin:6px 0 0;color:#d9ebec;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#ffffff1c;border:1px solid #ffffff30;padding:7px 14px;border-radius:40px;font-size:14px;font-weight:500}
+.chip .ic{color:var(--accent)}
+.cvbtn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--accent);color:#1d2b2e;font-weight:700;font-size:15px;padding:10px 18px;border-radius:14px;min-height:44px}.cvbtn:hover{background:#e2c79d}
+.navwrap{display:flex;justify-content:center;margin-top:-30px;position:sticky;top:10px;z-index:30;padding:0 12px}
+.nav{background:var(--card);border:1px solid var(--line);border-radius:70px;padding:8px 18px;display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;box-shadow:0 8px 22px #00283214}
+.nav a{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:15px;color:var(--primary);padding:8px 2px;min-height:44px;border-bottom:3px solid transparent}
+.nav a:hover{border-bottom-color:var(--accent)}.nav .ic{color:var(--primary2)}
+main{padding-top:34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:clamp(22px,3.5vw,40px);margin-bottom:28px;box-shadow:0 14px 30px -16px #00283229}
+.stitle{display:flex;align-items:center;gap:16px;font-size:clamp(24px,2.8vw,32px);font-weight:700;color:var(--primary);margin-bottom:24px;border-left:8px solid var(--accent);padding-left:18px}
+.stitle>span:first-child{width:52px;height:52px;border-radius:26px;background:var(--tint2);display:inline-grid;place-items:center;color:var(--primary2)}
+.stitle .ic{width:26px;height:26px}
+.lead{font-size:18px;color:var(--soft);max-width:80ch;margin:0}
+.hl{background:var(--accentsoft);padding:1px 8px;border-radius:20px;font-weight:600;color:var(--primary)}
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+.fig{position:relative;min-height:340px;height:min(580px,70vh);border-radius:24px;background:#02060a;border:1px solid var(--line);overflow:hidden}#globe{position:absolute;inset:0;cursor:grab}#globe:active{cursor:grabbing}
+.gpin{all:unset;position:relative;display:block;width:13px;height:13px;border-radius:50%;background:var(--pin);border:2px solid #fff;box-shadow:0 0 0 4px #d9886c40;cursor:pointer}
+.gpin:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.gpin.on{background:#fff;border-color:var(--accent);box-shadow:0 0 0 5px #d4b48366}
+.gpin span{display:none;position:absolute;left:18px;top:50%;transform:translateY(-50%);font:600 12px Inter,sans-serif;color:#fff;background:#08161bd9;padding:3px 9px;border-radius:8px;white-space:nowrap}
+#globe.near .gpin span,.gpin:hover span,.gpin.on span{display:block}
+.ctrl{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+.btn{min-height:44px;min-width:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:15px;font-weight:500;color:var(--ink)}
+.btn:hover{border-color:var(--accent)}.btn[aria-pressed=true]{background:var(--primary);color:var(--card);border-color:var(--primary)}
+.filters{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap}
+.hint{position:absolute;left:16px;bottom:22px;font-size:13px;color:#c9dadd;pointer-events:none}
+.panel{background:var(--tint);border:1px solid var(--line);border-radius:24px;padding:20px;height:min(580px,70vh);overflow:auto}
+.k{font-size:13px;color:var(--mut)}.cont{font-size:15px;font-weight:800;color:var(--ink);margin:18px 0 2px}.cont:first-of-type{margin-top:10px}.ctry{font-size:14px;font-weight:700;color:var(--primary2);margin:8px 0 2px;padding-left:10px;border-left:3px solid var(--accent)}.reg{font-size:12px;color:var(--mut);margin:6px 0 0 13px}.crumb{font-size:13px;color:var(--mut)}.docs a{display:inline-flex;align-items:center;gap:8px;margin:4px 8px 4px 0;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--primary);font-weight:600;font-size:14px;min-height:44px}.docs a:hover{border-color:var(--accent)}.sec{font-size:13px;font-weight:700;color:var(--primary2);margin:16px 0 4px}
+.plist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.plist button{width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-height:44px;display:grid;gap:2px}
+.plist button:hover{border-color:var(--accent)}.plist b{font-weight:600}.plist small{color:var(--mut);font-size:13px}
+.back{background:none;border:0;color:var(--primary2);padding:0;min-height:44px;font-size:14px;font-weight:500}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.tabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px}
+.tabs button[aria-selected=true]{background:var(--primary);color:var(--card);border-color:var(--primary)}
+.det p{margin:8px 0}.det ul{margin:6px 0 10px;padding-inline-start:20px}.det li{margin:3px 0}
+.pills{display:flex;flex-wrap:wrap;gap:6px}.pills span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.badge{display:inline-block;background:var(--primary);color:var(--card);padding:3px 12px;border-radius:40px;font-size:12px;font-weight:700;margin-bottom:12px}
+.code{background:var(--codebg);border:1px solid var(--line);border-radius:14px;margin-top:8px;overflow:hidden}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 6px 6px 14px;font-size:13px;color:var(--mut);border-bottom:1px solid var(--line)}
+.copy{background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:36px;padding:0 12px;font-size:13px}
+pre{margin:0;padding:14px;font:13px/1.6 "JetBrains Mono",ui-monospace,monospace;color:var(--ink)}
+.lang{font-weight:700;color:var(--primary2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.exp{background:var(--tint);border:1px solid var(--line);border-radius:24px;padding:24px;transition:border-color .2s}
+.exp:hover{border-color:var(--accent);background:var(--card)}
+.exp h4{font-size:19px;font-weight:700;color:var(--primary)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mut);font-size:14px;font-weight:500;margin:8px 0 10px}
+.meta span{display:inline-flex;align-items:center;gap:6px}.meta .ic{color:var(--accent)}
+.exp p{margin:0;color:var(--soft);font-size:15px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}.head p{margin:0;color:var(--soft);max-width:66ch}
+.lf{display:flex;gap:6px}
+.mcard{background:var(--tint);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column}
+.mcard h4{font-size:17px;color:var(--primary);margin-top:4px}.mcard p{color:var(--soft);margin:6px 0 10px;font-size:15px}
+.mcard details{margin-top:auto}.mcard summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--primary2)}
+.used{font-size:13px;color:var(--mut)}.used button{background:none;border:0;padding:0;text-decoration:underline;color:var(--ink);font-size:13px}
+.subh{font-size:18px;font-weight:700;color:var(--primary);margin:22px 0 12px}.subh:first-of-type{margin-top:0}
+.cloud{display:flex;flex-wrap:wrap;gap:10px 12px}
+.skill{display:inline-flex;align-items:center;gap:9px;background:var(--tint2);border:1px solid var(--line);border-radius:50px;padding:9px 18px;font-weight:600;color:var(--primary);font-size:15px;transition:.15s}
+.skill .ic{color:var(--primary2)}.skill:hover{background:var(--primary);color:var(--card)}.skill:hover .ic{color:var(--accent)}
+.ed{display:flex;gap:14px;align-items:center;min-width:0}
+.logo{width:44px;height:44px;flex:none;border-radius:10px;background:#fff;border:1px solid var(--line);object-fit:contain;padding:6px}
+.logo.mono{display:grid;place-items:center;padding:0;font-weight:700;font-size:13px;color:var(--primary);background:var(--tint2)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:14px}
+.vgrid video{display:block;width:100%;aspect-ratio:16/9;background:#1f3a40;border-bottom:1px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin-top:14px}
+.pcard{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--tint);display:flex;flex-direction:column}
+.pcard a.fig2{display:block;background:#fff;border-bottom:1px solid var(--line)}
+.pcard img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;padding:6px}
+.pcard .pb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pcard h3{margin:0;font-size:16px;color:var(--ink)}
+.pcard p{margin:0;font-size:14px;color:var(--soft);line-height:1.5}
+.pcard .pk{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--primary2)}
+.pcard .plink{margin-top:auto;font-weight:700;font-size:14px;color:var(--primary);text-decoration:none}
+.pcard .plink:hover{text-decoration:underline}
+.rows{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 22px;align-items:center;border-bottom:1px dashed var(--line);padding:14px 0}
+.row:last-child{border-bottom:0}
+.mods{margin:10px 0 0;padding-left:20px;columns:2;column-gap:28px;font-size:14px;color:var(--mut);line-height:1.45}.mods li{break-inside:avoid;margin:0 0 4px}.mods li::marker{color:var(--teal,#006e82);font-weight:600}.ed-top{align-items:flex-start}.row:has(.ed-top){align-items:start}.row:has(.ed-top) .tag{margin-top:10px}@media(max-width:700px){.mods{columns:1}}
+.tag{background:var(--primary);color:var(--card);font-weight:700;padding:3px 14px;border-radius:40px;font-size:13px;justify-self:start;white-space:nowrap}
+.row b{font-size:17px;color:var(--ink)}.row small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.mosaic{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
+.asso{background:var(--tint);border:1px solid var(--line);border-radius:24px;padding:22px}
+.asso i{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--primary);color:var(--accent);margin-bottom:14px}
+.asso i .ic{width:24px;height:24px}
+.asso h4{font-size:18px;color:var(--primary);margin-bottom:6px}.asso p{margin:0;color:var(--soft);font-size:15px}
+.contact{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border-radius:36px;padding:clamp(24px,4vw,40px);margin-bottom:28px}
+.contact h2{font-size:clamp(24px,3vw,32px)}.contact p{margin:6px 0 0;color:#d9ebec;max-width:52ch}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:flex;align-items:center;gap:10px;background:#ffffff1a;border:1px solid #ffffff33;border-radius:18px;padding:10px 16px;min-height:44px}
+.links a:hover{border-color:var(--accent)}.links .ic{color:var(--accent)}.links small{display:block;font-size:12px;color:#cfe3e4}
+.langs{position:absolute;top:14px;inset-inline-end:max(4vw,16px);display:flex;gap:4px;z-index:3}
+.lb{min-height:36px;min-width:44px;padding:0 10px;border-radius:10px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font-size:13px;font-weight:600}
+.lb:hover{border-color:var(--accent)}.lb[aria-pressed=true]{background:var(--accent);color:#1d2b2e;border-color:var(--accent)}
+[dir=rtl] .stitle{border-left:0;border-right:8px solid var(--accent);padding-left:0;padding-right:18px}
+[dir=rtl] .ctry{border-left:0;border-right:3px solid var(--accent);padding-left:0;padding-right:10px}
+[dir=rtl] .reg{margin:6px 13px 0 0}[dir=rtl] .hero::after{right:auto;left:-8%}
+[dir=rtl] pre,[dir=rtl] .fig{direction:ltr;text-align:left}[dir=rtl] .hero h1{letter-spacing:0}
+.pbtn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:var(--primary);color:var(--card);border:0;border-radius:12px;padding:0 16px;min-height:44px;font-weight:600}
+.tl{list-style:none;margin:14px 0 0;padding:0;padding-inline-start:16px;border-inline-start:3px solid var(--accent);display:grid;gap:14px}
+.tl li{display:grid;gap:6px;justify-items:start}.tlb{width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:44px;display:grid;gap:2px}
+.tlb:hover{border-color:var(--accent)}.tlb small{color:var(--mut);font-size:13px}.tl .docs a{margin:0 6px 0 0}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 16px 34px}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.panel{height:auto}.fig{height:min(480px,70vh)}}
+@media(max-width:600px){.langs{position:static;margin-bottom:14px}.hero{padding-top:20px}.hero-content{flex-direction:column;align-items:flex-start;gap:20px}.avatar{width:120px;height:120px}.navwrap{position:relative}.nav{border-radius:24px}.row{grid-template-columns:minmax(0,1fr)}.hint{display:none}.fig{height:400px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+ <symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></symbol>
+ <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+ <symbol id="i-tools" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+ <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+ <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13l-2 8 5-3 5 3-2-8"/></symbol>
+ <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></symbol>
+ <symbol id="i-curve" viewBox="0 0 24 24"><path d="M3 19c4 0 5-12 9-12s5 12 9 12"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+ <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+ <symbol id="i-team" viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c1-3 3.5-5 6-5s5 2 6 5M14 15c2.5 0 5 1.5 6.5 5"/></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></symbol>
+ <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 8v8M18 10c0 4-6 3-11 7"/></symbol>
+</svg>
+
+<header class="hero"><div class="langs" id="langs" role="group" aria-label="Langue / Language"><button class="lb" data-lang="fr" lang="fr">FR</button><button class="lb" data-lang="en" lang="en">EN</button><button class="lb" data-lang="zh" lang="zh-Hans">中文</button><button class="lb" data-lang="ar" lang="ar">العربية</button></div><div class="container hero-content">
+  <img class="avatar" src="photo.jpg" alt="Photo d'Armel Mahutin Kanhonou">
+  <div>
+    <h1>Armel Mahutin KANHONOU</h1>
+    <div class="sub"><svg class="ic"><use href="#i-pulse"/></svg><span data-i18n="sub">Épidémiologiste · Data scientist en santé</span></div>
+    <p data-i18n="heroP">J'aime transformer les données en décisions utiles aux populations, du terrain africain aux politiques de santé.</p>
+    <div class="chips">
+      <span class="chip"><svg class="ic"><use href="#i-pin"/></svg><span data-i18n="chipLoc">Lille, France · Bénin</span></span>
+      <span class="chip"><svg class="ic"><use href="#i-award"/></svg>Certified Data Scientist Associate</span>
+      <span class="chip"><svg class="ic"><use href="#i-cap"/></svg><span data-i18n="chipM2">Master 2 Data Science en Santé</span></span>
+      <span class="chip"><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="chipLang">Français C2 · Anglais B1</span></span>
+    </div>
+    <a class="cvbtn" href="CV%20Armel%20Kanhonou.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-case"/></svg><span data-i18n="cvBtn">Télécharger mon CV (PDF)</span></a>
+  </div>
+</div></header>
+<div class="navwrap"><nav class="nav">
+  <a href="#profil"><svg class="ic"><use href="#i-user"/></svg><span data-i18n="nProfil">Profil</span></a>
+  <a href="#interventions"><svg class="ic"><use href="#i-globe"/></svg><span data-i18n="nLieux">Interventions</span></a>
+  <a href="#experiences"><svg class="ic"><use href="#i-case"/></svg><span data-i18n="nExp">Expériences</span></a>
+  <a href="#methodes"><svg class="ic"><use href="#i-code"/></svg><span data-i18n="nMeth">Méthodes</span></a>
+  <a href="#projets"><svg class="ic"><use href="#i-curve"/></svg><span data-i18n="nProj">Projets</span></a>
+  <a href="#videos"><svg class="ic"><use href="#i-play"/></svg><span data-i18n="nVid">Vidéos</span></a>
+  <a href="#competences"><svg class="ic"><use href="#i-tools"/></svg><span data-i18n="nComp">Compétences</span></a>
+  <a href="#formation"><svg class="ic"><use href="#i-cap"/></svg><span data-i18n="nForm">Formation</span></a>
+  <a href="#engagement"><svg class="ic"><use href="#i-heart"/></svg><span data-i18n="nEng">Engagement</span></a>
+  <a href="#contact"><svg class="ic"><use href="#i-mail"/></svg><span data-i18n="nContact">Contact</span></a>
+</nav></div>
+
+<main class="container">
+<section class="card" id="profil">
+  <h2 class="stitle"><span><svg class="ic"><use href="#i-user"/></svg></span><span data-i18n="tProfil">Profil</span></h2>
+  <p class="lead" data-i18n="lead">Épidémiologiste et data scientist en santé, formé au Bénin puis en France, j'ai commencé sur le terrain : enquêtes auprès d'étudiants et de donneurs de sang, stages en hôpital de zone, diagnostic communautaire avec les habitants d'un village. À l'unité <span class="hl">EPIMACT (Inserm – IRD)</span>, j'ai étudié le lien entre la chaleur et la santé mentale à La Réunion : les hausses de température s'y accompagnent d'une augmentation nette des hospitalisations en psychiatrie, un résultat que j'ai présenté à l'Agence régionale de santé. Aujourd'hui en <span class="hl">Master 2 Data Science en Santé</span> à Lille, je contribue en alternance au diagnostic de santé du territoire dunkerquois à l'Espace Santé du Littoral. Ce qui m'anime : la santé mentale, le climat et la santé, et une donnée fiable, claire et utile à celles et ceux qui décident.</p>
+</section>
+
+<section class="card" id="interventions">
+  <h2 class="stitle"><span><svg class="ic"><use href="#i-globe"/></svg></span><span data-i18n="tLieux">Lieux d'intervention</span></h2>
+  <div class="stage">
+    <div class="fig">
+      <div id="globe" role="application" aria-label="Globe 3D interactif des lieux d'intervention"></div>
+      <div class="filters" id="filters"></div>
+      <div class="ctrl"><button class="btn" id="zin" aria-label="Zoomer">+</button><button class="btn" id="zout" aria-label="Dézoomer">−</button><button class="btn" id="zreset" data-i18n="zreset">Vue globale</button></div>
+      <div class="hint" id="hint" data-i18n="hint">Glisser pour tourner · molette pour zoomer</div>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section class="card" id="experiences">
+  <h2 class="stitle"><span><svg class="ic"><use href="#i-case"/></svg></span><span data-i18n="tExp">Expériences</span></h2>
+  <div class="grid" id="exps"></div>
+</section>
+
+<section class="card" id="methodes">
+  <h2 class="stitle"><span><svg class="ic"><use href="#i-code"/></svg></span><span data-i18n="tMeth">Méthodes et code</span></h2>
+  <div class="head"><p data-i18n="methP">Chaque méthode mobilisée sur le terrain, dans un projet ou prévue dans un protocole, avec un code générique prêt à adapter. Ce sont des modèles de départ, pas les scripts originaux des études.</p>
+    <div class="lf" id="lf"><button class="btn" aria-pressed="true" data-l="" data-i18n="all">Tout</button><button class="btn" aria-pressed="false" data-l="R">R</button><button class="btn" aria-pressed="false" data-l="Python">Python</button></div></div>
+  <div class="grid" id="meth"></div>
+</section>
+
+<section class="card" id="projets">
+  <h2 class="stitle"><span><svg class="ic"><use href="#i-curve"/></svg></span><span data-i18n="tProj">Résultats et projets reproductibles</span></h2>
+  <p data-i18n="projP">Un résultat réel issu de mon stage de recherche, et trois projets complets, sur données simulées ou synthétiques (Synthea) : le code, les figures et les analyses de sensibilité sont publics et se relancent en une commande.</p>
+  <div class="pgrid">
+    <article class="pcard"><a class="fig2" href="resultats%20reunion.png" target="_blank" rel="noopener"><img src="resultats%20reunion.png" alt="Graphique des risques relatifs de la chaleur sur la santé mentale à La Réunion" loading="lazy" width="1100" height="499"></a>
+      <div class="pb"><span class="pk" data-i18n="r1k">Résultat de recherche · EPIMACT</span><h3 data-i18n="r1t">Chaleur et santé mentale à La Réunion</h3><p data-i18n="r1p">Agrégats mensuels 2018–2023 fournis par l'ARS. Une hausse d'un écart-type de Tmax est associée à +18,6 % de séjours avec un diagnostic psychiatrique (IC 95 % : +8 % à +30 %). À l'inverse, les passages aux urgences psychiatriques diminuent (IRR 0,87 ; IC 95 % 0,82–0,92), un résultat contre-intuitif discuté dans le mémoire ; pas d'association avec les délivrances de psychotropes. Étude écologique : association, pas causalité.</p><a class="plink" href="Memoire%20M1%20Armel%20Kanhonou.pdf" target="_blank" rel="noopener" data-i18n="r1l">Lire le mémoire (PDF) →</a></div></article>
+    <article class="pcard"><a class="fig2" href="projet%20dlnm.png" target="_blank" rel="noopener"><img src="projet%20dlnm.png" alt="Courbe exposition-réponse estimée par un modèle DLNM" loading="lazy" width="1100" height="688"></a>
+      <div class="pb"><span class="pk" data-i18n="r2k">Projet R · biostatistique</span><h3 data-i18n="r2t">Chaleur et admissions : modèle DLNM reproductible</h3><p data-i18n="r2p">Série journalière simulée avec un effet connu : le modèle quasi-Poisson à retards distribués le retrouve (RR au P99 : 1,14, IC 95 % 1,05–1,25, vrai effet 1,17). Neuf analyses de sensibilité, contrôle de l'autocorrélation et étude de simulation sur 200 séries : puissance 96,5 %, légère surestimation (+8,9 %), couverture de l'IC à 91,5 % (un peu sous les 95 %).</p><a class="plink" href="https://github.com/Armel-Mahutin/chaleur-sante-dlnm" target="_blank" rel="noopener" data-i18n="r2l">Voir le code sur GitHub →</a></div></article>
+    <article class="pcard"><a class="fig2" href="projet%20prediction.png" target="_blank" rel="noopener"><img src="projet%20prediction.png" alt="Courbes ROC et de calibration des modèles de prédiction" loading="lazy" width="1100" height="460"></a>
+      <div class="pb"><span class="pk" data-i18n="r3k">Projet Python · apprentissage automatique</span><h3 data-i18n="r3t">Prédire la réhospitalisation à 30 jours</h3><p data-i18n="r3p">Régression logistique contre gradient boosting sur 6 000 séjours simulés : pipeline sans fuite de données, validation croisée, AUC avec IC bootstrap, calibration. Le modèle simple fait aussi bien : écart d'AUC +0,012 (IC 95 % −0,003 à +0,027, bootstrap apparié), zéro inclus.</p><a class="plink" href="https://github.com/Armel-Mahutin/prediction-rehospitalisation" target="_blank" rel="noopener" data-i18n="r3l">Voir le code sur GitHub →</a></div></article>
+    <article class="pcard"><a class="fig2" href="projet%20synthea.png" target="_blank" rel="noopener"><img src="projet%20synthea.png" alt="Courbes ROC et de calibration du modèle sur les données Synthea" loading="lazy" width="1100" height="460"></a>
+      <div class="pb"><span class="pk" data-i18n="r4k">Projet Python · données Synthea</span><h3 data-i18n="r4t">Risque d'hospitalisation ou d'urgences à 12 mois</h3><p data-i18n="r4p">3 058 adultes issus de dossiers médicaux synthétiques Synthea (MITRE) : variables mesurées avant la date de référence, AUC 0,66 (IC 95 % 0,61–0,71), calibration et équité par sexe et revenu. Le risque prédit s'écarte du risque observé en sens opposés chez les femmes (19 % contre 17 %) et chez les hommes (13 % contre 17 %), mais ces écarts restent dans la marge d'incertitude : à confirmer sur une cohorte plus grande.</p><a class="plink" href="https://github.com/Armel-Mahutin/risque-hospitalisation-synthea" target="_blank" rel="noopener" data-i18n="r4l">Voir le code sur GitHub →</a></div></article>
+  </div>
+</section>
+
+<section class="card" id="videos">
+  <h2 class="stitle"><span><svg class="ic"><use href="#i-play"/></svg></span><span data-i18n="tVid">Mes travaux expliqués en vidéo</span></h2>
+  <p data-i18n="vidP">Cinq vidéos d'environ une minute pour le grand public : ce que chaque travail a cherché, ce qu'il a trouvé et ce qu'on peut en retenir au quotidien. En français, avec sous-titres incrustés (version anglaise dans les autres langues du site).</p>
+  <div class="vgrid">
+    <article class="pcard"><video controls playsinline preload="none" data-v="chaleur" poster="affiche%20chaleur%20fr.jpg" src="video%20chaleur%20fr.mp4" aria-label="Chaleur et moral"></video>
+      <div class="pb"><span class="pk" data-i18n="v1k">Étude · La Réunion</span><h3 data-i18n="v1t">Chaleur et moral</h3><p data-i18n="v1p">Pourquoi la chaleur pèse aussi sur le moral, et quatre gestes pendant une canicule.</p></div></article>
+    <article class="pcard"><video controls playsinline preload="none" data-v="anxiete" poster="affiche%20anxiete%20fr.jpg" src="video%20anxiete%20fr.mp4" aria-label="Anxiété chez les étudiants"></video>
+      <div class="pb"><span class="pk" data-i18n="v2k">Étude · Bénin</span><h3 data-i18n="v2t">Anxiété chez les étudiants</h3><p data-i18n="v2p">L'anxiété chez les étudiants en santé de l'Université de Parakou, et ce qui aide.</p></div></article>
+    <article class="pcard"><video controls playsinline preload="none" data-v="dlnm" poster="affiche%20dlnm%20fr.jpg" src="video%20dlnm%20fr.mp4" aria-label="La chaleur laisse des traces"></video>
+      <div class="pb"><span class="pk" data-i18n="v3k">Projet · modèle DLNM</span><h3 data-i18n="v3t">La chaleur laisse des traces</h3><p data-i18n="v3p">Les effets d'une journée chaude peuvent durer plusieurs jours : comment les mesurer.</p></div></article>
+    <article class="pcard"><video controls playsinline preload="none" data-v="prediction" poster="affiche%20prediction%20fr.jpg" src="video%20prediction%20fr.mp4" aria-label="Simple mais efficace"></video>
+      <div class="pb"><span class="pk" data-i18n="v4k">Projet · prédiction</span><h3 data-i18n="v4t">Simple mais efficace</h3><p data-i18n="v4p">Prévoir les retours à l'hôpital : le modèle simple fait aussi bien que le complexe.</p></div></article>
+    <article class="pcard"><video controls playsinline preload="none" data-v="synthea" poster="affiche%20synthea%20fr.jpg" src="video%20synthea%20fr.mp4" aria-label="Faux patients, vraies leçons"></video>
+      <div class="pb"><span class="pk" data-i18n="v5k">Projet · données Synthea</span><h3 data-i18n="v5t">Faux patients, vraies leçons</h3><p data-i18n="v5p">Des patients synthétiques pour protéger la vie privée, et un contrôle d'équité du modèle.</p></div></article>
+  </div>
+</section>
+
+<section class="card" id="competences">
+  <h2 class="stitle"><span><svg class="ic"><use href="#i-tools"/></svg></span><span data-i18n="tComp">Compétences</span></h2>
+  <h3 class="subh" data-i18n="subTools">Boîte à outils</h3>
+  <div class="cloud">
+    <span class="skill"><svg class="ic"><use href="#i-code"/></svg>R</span><span class="skill"><svg class="ic"><use href="#i-code"/></svg>Python</span><span class="skill"><svg class="ic"><use href="#i-db"/></svg>SQL · PostgreSQL</span><span class="skill"><svg class="ic"><use href="#i-code"/></svg>SAS</span><span class="skill"><svg class="ic"><use href="#i-tools"/></svg>Stata</span><span class="skill"><svg class="ic"><use href="#i-tools"/></svg>SPSS</span><span class="skill"><svg class="ic"><use href="#i-tools"/></svg>Jamovi</span><span class="skill"><svg class="ic"><use href="#i-tools"/></svg>EpiData · Epi Info</span><span class="skill"><svg class="ic"><use href="#i-tools"/></svg>KoboToolbox · ODK</span><span class="skill"><svg class="ic"><use href="#i-tools"/></svg>LimeSurvey</span><span class="skill"><svg class="ic"><use href="#i-tools"/></svg>Power BI</span><span class="skill"><svg class="ic"><use href="#i-tools"/></svg>Excel</span><span class="skill"><svg class="ic"><use href="#i-code"/></svg>Git · GitHub</span><span class="skill"><svg class="ic"><use href="#i-tools"/></svg>Zotero · Rayyan</span>
+  </div>
+  <h3 class="subh" data-i18n="subMeth">Méthodes</h3>
+  <div class="cloud">
+    <span class="skill"><svg class="ic"><use href="#i-curve"/></svg><span data-i18n="sm1">Régressions logistique, quasi-Poisson et binomiale négative</span></span><span class="skill"><svg class="ic"><use href="#i-curve"/></svg><span data-i18n="sm2">Séries temporelles et modèles à retards distribués (DLNM)</span></span><span class="skill"><svg class="ic"><use href="#i-curve"/></svg><span data-i18n="sm3">Apprentissage automatique et validation de modèles</span></span><span class="skill"><svg class="ic"><use href="#i-curve"/></svg><span data-i18n="sm4">Conception d'enquêtes et contrôle qualité des données</span></span><span class="skill"><svg class="ic"><use href="#i-curve"/></svg><span data-i18n="sm5">Revue de la littérature</span></span><span class="skill"><svg class="ic"><use href="#i-curve"/></svg><span data-i18n="sm6">Science ouverte et analyses reproductibles</span></span>
+  </div>
+  <h3 class="subh" data-i18n="subDom">Domaines</h3>
+  <div class="cloud">
+    <span class="skill"><svg class="ic"><use href="#i-curve"/></svg><span data-i18n="sd1">Épidémiologie descriptive et analytique</span></span><span class="skill"><svg class="ic"><use href="#i-pulse"/></svg><span data-i18n="sd2">Surveillance et riposte aux épidémies</span></span><span class="skill"><svg class="ic"><use href="#i-globe"/></svg><span data-i18n="sd3">Climat, environnement et santé mentale</span></span><span class="skill"><svg class="ic"><use href="#i-db"/></svg><span data-i18n="sd4">Données médico-administratives (PMSI, RPU, SNDS)</span></span><span class="skill"><svg class="ic"><use href="#i-pin"/></svg><span data-i18n="sd5">Diagnostic territorial et évaluation des politiques publiques</span></span><span class="skill"><svg class="ic"><use href="#i-pulse"/></svg><span data-i18n="sd6">Vaccination et programmes de santé</span></span><span class="skill"><svg class="ic"><use href="#i-team"/></svg><span data-i18n="sd7">Gouvernance et partenariats en santé</span></span><span class="skill"><svg class="ic"><use href="#i-code"/></svg><span data-i18n="sd8">IA appliquée à la recherche en santé</span></span><span class="skill"><svg class="ic"><use href="#i-team"/></svg><span data-i18n="sd9">Leadership et travail d'équipe</span></span><span class="skill"><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="sd10">Rédaction scientifique et restitution des résultats</span></span>
+  </div>
+  <h3 class="subh" data-i18n="subLang">Langues</h3>
+  <div class="cloud"><span class="skill"><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="lang1">Français · C2 (TCF, 2024)</span></span><span class="skill"><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="lang2">Anglais · B1, scientifique</span></span></div>
+</section>
+
+<section class="card" id="formation">
+  <h2 class="stitle"><span><svg class="ic"><use href="#i-cap"/></svg></span><span data-i18n="tForm">Formation et certifications</span></h2>
+  <h3 class="subh" data-i18n="subDip">Parcours académique</h3>
+  <div class="rows">
+    <div class="row"><span class="tag">2026 – 2027</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=univ-lille.fr&amp;sz=128" alt="Université de Lille" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;UL&lt;/span&gt;'"><div><b data-i18n="f1b">Master 2 Data Science en Santé</b><small data-i18n="f1s">Université de Lille, en alternance</small></div></div></div>
+    <div class="row"><span class="tag">2025 – 2026</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=unilim.fr&amp;sz=128" alt="Université de Limoges" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;ULIM&lt;/span&gt;'"><div><b data-i18n="f2b">Master 1 Santé publique, Transition épidémiologique et santé mondiale</b><small data-i18n="f2s">Université de Limoges</small></div></div></div>
+    <div class="row"><span class="tag">2022 – 2025</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=univ-parakou.bj&amp;sz=128" alt="Université de Parakou" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;UP&lt;/span&gt;'"><div><b data-i18n="f3b">Licence professionnelle Surveillance épidémiologique, mention Bien</b><small data-i18n="f3s">ENATSE, Université de Parakou (Bénin)</small></div></div></div>
+    <div class="row"><span class="tag">2019 – 2022</span><div class="ed"><span class="logo mono" aria-hidden="true">SF</span><div><b data-i18n="f4b">Baccalauréat scientifique, série D</b><small data-i18n="f4s">Complexe Scolaire Sainte Félicité (Bénin)</small></div></div></div>
+  </div>
+  <h3 class="subh" data-i18n="subC1">Certifications · Data science, statistique et IA</h3>
+  <div class="rows">
+    <div class="row"><span class="tag">2026</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=datacamp.com&amp;sz=128" alt="DataCamp" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;DC&lt;/span&gt;'"><div><b data-i18n="f5b">Certified Data Scientist Associate</b><small data-i18n="f5s">DataCamp, certification de carrière</small></div></div></div>
+    <div class="row"><span class="tag">2026</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=datacamp.com&amp;sz=128" alt="DataCamp" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;DC&lt;/span&gt;'"><div><b data-i18n="f7b">Cours DataCamp</b><small data-i18n="f7s">Introduction à Python, Introduction au SQL, SQL intermédiaire, Assembler des données en SQL, Fonctions de fenêtrage en SQL (PostgreSQL)</small></div></div></div>
+    <div class="row"><span class="tag">2024</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=universite-paris-saclay.fr&amp;sz=128" alt="Université Paris-Saclay" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;UPS&lt;/span&gt;'"><div><b data-i18n="f6b">Introduction à la statistique avec R</b><small data-i18n="f6s">Université Paris-Saclay, FUN MOOC : biostatistique avec R, régressions linéaire et logistique</small></div></div></div>
+    <div class="row"><span class="tag">Déc. 2026</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=imt.fr&amp;sz=128" alt="Institut Mines-Télécom" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;IMT&lt;/span&gt;'"><div><b data-i18n="f17b">Fondamentaux pour le Big Data</b><small data-i18n="f17s">Institut Mines-Télécom, FUN MOOC : limites des bases relationnelles en contexte big data, Python et NumPy, variables aléatoires, optimisation, régression, perceptron</small></div></div></div>
+    <div class="row"><span class="tag">Déc. 2026</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=kcl.ac.uk&amp;sz=128" alt="King's College London" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;KCL&lt;/span&gt;'"><div><b data-i18n="f13b">Intelligence artificielle appliquée à la recherche en santé</b><small data-i18n="f13s">King's College London, Innovation Scholars Programme</small></div></div></div>
+    <div class="row"><span class="tag" data-i18n="inprog">En cours</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=fun-mooc.fr&amp;sz=128" alt="FUN MOOC" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;FUN&lt;/span&gt;'"><div><b data-i18n="f24b">L'IA pour les sciences de la durabilité</b><small data-i18n="f24s">FUN MOOC</small></div></div></div>
+  </div>
+  <h3 class="subh" data-i18n="subC2">Certifications · Épidémiologie, surveillance et recherche</h3>
+  <div class="rows">
+    <div class="row"><span class="tag">Nov. 2026</span><div class="ed"><span class="logo mono" aria-hidden="true">OPS</span><div><b data-i18n="f9b">Surveillance épidémiologique et riposte aux épidémies</b><small data-i18n="f9s">Organisme du Partenariat en Santé (RDC), pôle d'épidémiologistes de terrain</small></div></div></div>
+    <div class="row"><span class="tag">Nov. 2026</span><div class="ed ed-top"><img class="logo" src="https://www.google.com/s2/favicons?domain=afro.who.int&amp;sz=128" alt="OMS Afrique" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;OMS&lt;/span&gt;'"><div><b data-i18n="f8b">Certification Master, gestion du Programme élargi de vaccination (PEV)</b><small data-i18n="f8s">OMS, Bureau régional de l'Afrique : formation des cadres de niveau intermédiaire (MLM). Quinze certificats de réussite, un par module :</small><ol class="mods"><li><span data-i18n="m1">Le rôle du responsable de PEV</span></li><li><span data-i18n="m2">Résolution des problèmes en matière de vaccination</span></li><li><span data-i18n="m3">Planification</span></li><li><span data-i18n="m4">Communications et engagement communautaire</span></li><li><span data-i18n="m5">Calcul des coûts et financement</span></li><li><span data-i18n="m6">Gestion des stocks de vaccins</span></li><li><span data-i18n="m7">Gestion de la chaîne du froid</span></li><li><span data-i18n="m8">Surveillance des systèmes de vaccination</span></li><li><span data-i18n="m9">Sécurité des vaccinations</span></li><li><span data-i18n="m10">Introduction de nouveaux vaccins</span></li><li><span data-i18n="m11">Planification et suivi des activités de vaccination supplémentaires (AVS)</span></li><li><span data-i18n="m12">Surveillance des maladies évitables par la vaccination (MEV)</span></li><li><span data-i18n="m13">Supervision de soutien</span></li><li><span data-i18n="m14">Effectuer une revue du programme de vaccination</span></li><li><span data-i18n="m15">Vaccination au cours de la deuxième année de vie</span></li></ol></div></div></div>
+    <div class="row"><span class="tag">Nov. 2026</span><div class="ed"><span class="logo mono" aria-hidden="true">OPS</span><div><b data-i18n="f11b">Prévention du paludisme : comprendre, prévenir et agir</b><small data-i18n="f11s">Organisme du Partenariat en Santé (RDC), spécialistes en santé communautaire</small></div></div></div>
+    <div class="row"><span class="tag">Déc. 2026</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=fun-mooc.fr&amp;sz=128" alt="FUN MOOC" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;FUN&lt;/span&gt;'"><div><b data-i18n="f16b">Gestion de la recherche en préparation et riposte aux épidémies</b><small data-i18n="f16s">Pasteur Network, FUN MOOC : rôle des gestionnaires de recherche, parties prenantes, cadres juridiques et réglementaires, éthique et équité en recherche épidémique</small></div></div></div>
+  </div>
+  <h3 class="subh" data-i18n="subC3">Certifications · Politiques publiques, gouvernance et droits</h3>
+  <div class="rows">
+    <div class="row"><span class="tag">Nov. 2026</span><div class="ed"><span class="logo mono" aria-hidden="true">OPS</span><div><b data-i18n="f10b">Gouvernance, coordination des partenariats et innovation en santé</b><small data-i18n="f10s">Organisme du Partenariat en Santé (RDC), collège d'experts en gouvernance sanitaire</small></div></div></div>
+    <div class="row"><span class="tag">Déc. 2026</span><div class="ed"><span class="logo mono" aria-hidden="true">NHS</span><div><b data-i18n="f12b">Programme de management RISE</b><small data-i18n="f12s">South East London Integrated Care System (NHS) : leadership de soi, dynamique d'équipe, inclusion, leadership bienveillant, pensée systémique et partenariats</small></div></div></div>
+    <div class="row"><span class="tag">Déc. 2026</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=ccomptes.fr&amp;sz=128" alt="Cour des comptes" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;CC&lt;/span&gt;'"><div><b data-i18n="f18b">Évaluer les politiques publiques</b><small data-i18n="f18s">Cour des comptes, FUN MOOC : qualité d'un indicateur de suivi, outils de mesure d'impact, ressorts de succès ou d'échec, recommandations opérationnelles</small></div></div></div>
+    <div class="row"><span class="tag">Déc. 2026</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=tdh.org&amp;sz=128" alt="Terre des hommes" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;TdH&lt;/span&gt;'"><div><b data-i18n="f19b">Protection des droits humains et de l'espace civique en Afrique</b><small data-i18n="f19s">Terre des hommes Lausanne, FUN MOOC : situation des droits humains en Afrique, cadres juridiques nationaux et régionaux, mécanismes de protection</small></div></div></div>
+    <div class="row"><span class="tag">Déc. 2026</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=universite-paris-saclay.fr&amp;sz=128" alt="Université Paris-Saclay" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;UPS&lt;/span&gt;'"><div><b data-i18n="f20b">Agir contre les violences sexistes et sexuelles</b><small data-i18n="f20s">Université Paris-Saclay, FUN MOOC : repérer, réagir et prévenir, comme témoin ou comme victime</small></div></div></div>
+    <div class="row"><span class="tag">Déc. 2026</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=inspq.qc.ca&amp;sz=128" alt="INSPQ" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;INSPQ&lt;/span&gt;'"><div><b data-i18n="f25b">Programme de formation sur la qualité à portée institutionnelle</b><small data-i18n="f25s">Institut national de santé publique du Québec (INSPQ)</small></div></div></div>
+  </div>
+  <h3 class="subh" data-i18n="subC4">Formations · Santé mentale, climat et équité</h3>
+  <div class="rows">
+    <div class="row"><span class="tag">2024</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=fun-mooc.fr&amp;sz=128" alt="FUN MOOC" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;FUN&lt;/span&gt;'"><div><b data-i18n="f15b">Introduction à la psychologie à l'Université</b><small data-i18n="f15s">Université Fédérale de Toulouse Midi-Pyrénées, FUN MOOC : objets, méthodes et champs d'application de la psychologie</small></div></div></div>
+    <div class="row"><span class="tag">Déc. 2026</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=kingshealthpartners.org&amp;sz=128" alt="King's Health Partners" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;KHP&lt;/span&gt;'"><div><b data-i18n="f14b">Alcool et santé physique et mentale</b><small data-i18n="f14s">King's Health Partners, Londres</small></div></div></div>
+    <div class="row"><span class="tag">Oct. 2025</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=inspq.qc.ca&amp;sz=128" alt="INSPQ" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;INSPQ&lt;/span&gt;'"><div><b data-i18n="wb1b">S'outiller pour l'adaptation équitable aux changements climatiques : un continuum pour soutenir la réflexion</b><small data-i18n="wb1s">INSPQ, webinaire de la série Changements climatiques et santé</small></div></div></div>
+    <div class="row"><span class="tag">Janv. 2026</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=inspq.qc.ca&amp;sz=128" alt="INSPQ" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;INSPQ&lt;/span&gt;'"><div><b data-i18n="wb2b">Prévention du suicide en contexte scolaire : agir dans une perspective de santé publique</b><small data-i18n="wb2s">INSPQ, webinaire de la série Prévention et promotion de la santé</small></div></div></div>
+    <div class="row"><span class="tag">Févr. 2026</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=inspq.qc.ca&amp;sz=128" alt="INSPQ" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;INSPQ&lt;/span&gt;'"><div><b data-i18n="wb3b">Alimentation et changements climatiques : les systèmes alimentaires territoriaux comme levier pour la résilience des communautés</b><small data-i18n="wb3s">INSPQ, webinaire de la série Changements climatiques et santé</small></div></div></div>
+    <div class="row"><span class="tag">Févr. 2026</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=inspq.qc.ca&amp;sz=128" alt="INSPQ" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;INSPQ&lt;/span&gt;'"><div><b data-i18n="wb4b">Ventes de produits de vapotage et de tabac au Québec après l'interdiction des liquides aromatisés</b><small data-i18n="wb4s">INSPQ, webinaire de la série Prévention et promotion de la santé</small></div></div></div>
+    <div class="row"><span class="tag">Févr. 2026</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=inspq.qc.ca&amp;sz=128" alt="INSPQ" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;INSPQ&lt;/span&gt;'"><div><b data-i18n="wb5b">Usage des écrans, santé et bien-être : quelles sont les perceptions des jeunes ?</b><small data-i18n="wb5s">INSPQ, webinaire de la série Prévention et promotion de la santé</small></div></div></div>
+    <div class="row"><span class="tag">Févr. 2026</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=inspq.qc.ca&amp;sz=128" alt="INSPQ" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;INSPQ&lt;/span&gt;'"><div><b data-i18n="wb6b">Santé mentale en contexte périnatal : déterminants communautaires et structurels</b><small data-i18n="wb6s">INSPQ, webinaire de la série Prévention et promotion de la santé</small></div></div></div>
+    <div class="row"><span class="tag">2026</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=inspq.qc.ca&amp;sz=128" alt="INSPQ" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;INSPQ&lt;/span&gt;'"><div><b data-i18n="wb7b">De l'action à la mesure d'impact : rendre les projets d'accès aux aliments sains plus évaluables</b><small data-i18n="wb7s">INSPQ, webinaire de la série Prévention et promotion de la santé</small></div></div></div>
+    <div class="row"><span class="tag">Oct. 2026</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=inspq.qc.ca&amp;sz=128" alt="INSPQ" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;INSPQ&lt;/span&gt;'"><div><b data-i18n="wb8b">Fièvres hémorragiques virales : de la suspicion à la prise en charge sécuritaire</b><small data-i18n="wb8s">INSPQ, webinaire de la série Prévention et contrôle des infections</small></div></div></div>
+    <div class="row"><span class="tag">Oct. 2026</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=inspq.qc.ca&amp;sz=128" alt="INSPQ" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;INSPQ&lt;/span&gt;'"><div><b data-i18n="wb9b">Éveiller sans alarmer, mobiliser sans épuiser : repères pour une communication climatique responsable</b><small data-i18n="wb9s">INSPQ, webinaire de la série Changements climatiques et santé</small></div></div></div>
+    <div class="row"><span class="tag">Nov. 2026</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=inspq.qc.ca&amp;sz=128" alt="INSPQ" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;INSPQ&lt;/span&gt;'"><div><b data-i18n="wb10b">Traduire la science pour une action climatique qui favorise la santé et l'équité</b><small data-i18n="wb10s">INSPQ, webinaire de la série Changements climatiques et santé</small></div></div></div>
+    <div class="row"><span class="tag">Déc. 2026</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=inspq.qc.ca&amp;sz=128" alt="INSPQ" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;INSPQ&lt;/span&gt;'"><div><b data-i18n="f22b">Adapter nos interventions aux réalités des personnes de la diversité sexuelle et de genre</b><small data-i18n="f22s">INSPQ et École de santé publique de l'Université de Montréal</small></div></div></div>
+    <div class="row"><span class="tag" data-i18n="inprog">En cours</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=fun-mooc.fr&amp;sz=128" alt="FUN MOOC" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;FUN&lt;/span&gt;'"><div><b data-i18n="f23b">Médecine et santé environnementale</b><small data-i18n="f23s">FUN MOOC</small></div></div></div>
+    <div class="row"><span class="tag">2023</span><div class="ed"><img class="logo" src="https://www.google.com/s2/favicons?domain=fun-mooc.fr&amp;sz=128" alt="FUN MOOC" width="44" height="44" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;logo mono&quot; aria-hidden=&quot;true&quot;&gt;FUN&lt;/span&gt;'"><div><b data-i18n="f26b">Se former aux soins palliatifs</b><small data-i18n="f26s">FUN MOOC : approche curative et thérapeutique, en complément du parcours de santé publique</small></div></div></div>
+  </div>
+</section>
+
+<section class="card" id="engagement">
+  <h2 class="stitle"><span><svg class="ic"><use href="#i-heart"/></svg></span><span data-i18n="tEng">Engagement</span></h2>
+  <div class="mosaic">
+    <div class="asso"><i><svg class="ic"><use href="#i-pulse"/></svg></i><h4 data-i18n="e1h">Epi Santé Project</h4><p data-i18n="e1p">Membre de l'équipe fondatrice d'une association de recherche appliquée en santé publique au Bénin, en création.</p></div>
+    <div class="asso"><i><svg class="ic"><use href="#i-team"/></svg></i><h4 data-i18n="e2h">Secours Populaire Français</h4><p data-i18n="e2p">Service civique au pôle bénévolat de Limoges : organisation et déploiement des équipes de bénévoles (2026).</p></div>
+    <div class="asso"><i><svg class="ic"><use href="#i-cap"/></svg></i><h4 data-i18n="e3h">Bureau des Étudiants, ENATSE</h4><p data-i18n="e3p">Président (2023–2025) : représentation étudiante et coordination d'activités académiques et associatives.</p></div>
+    <div class="asso"><i><svg class="ic"><use href="#i-chat"/></svg></i><h4 data-i18n="e4h">Communication scientifique</h4><p data-i18n="e4p">Rencontres scientifiques avec EPIMACT (One Health, maladies chroniques, santé mondiale) et diffusion en santé publique sur les réseaux.</p></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div><h2 data-i18n="tContact">Travaillons ensemble</h2><p data-i18n="contactP">Études épidémiologiques, analyse de données de santé, appui méthodologique : écrivez-moi. Références académiques et professionnelles disponibles sur demande.</p></div>
+  <div class="links">
+    <a href="mailto:armelkanhonou1@gmail.com"><svg class="ic"><use href="#i-mail"/></svg><span><small data-i18n="mailLbl">E-mail</small>armelkanhonou1@gmail.com</span></a>
+    <a href="https://www.linkedin.com/in/armelkanhonou"><svg class="ic"><use href="#i-link"/></svg><span><small>LinkedIn</small>armelkanhonou</span></a>
+    <a href="https://github.com/Armel-Mahutin"><svg class="ic"><use href="#i-git"/></svg><span><small>GitHub</small>Armel-Mahutin</span></a>
+    <a href="https://orcid.org/0009-0005-1764-1327" target="_blank" rel="noopener"><svg class="ic"><use href="#i-award"/></svg><span><small>ORCID</small>0009-0005-1764-1327</span></a>
+    <a href="CV%20Armel%20Kanhonou.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-case"/></svg><span><small>CV</small><span data-i18n="cvLink">Télécharger (PDF)</span></span></a>
+  </div>
+</section>
+</main>
+<footer data-i18n="footer">© 2026 Armel Mahutin Kanhonou · Les travaux d'appui méthodologique sont présentés sans le nom des personnes accompagnées.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
+<script src="i18n.js"></script>
+<script>
+{
+const PLACES=[
+ {id:'parakou',name:"Parakou · N'Dali",region:'Borgou',country:'Bénin',continent:'Afrique',lat:9.45,lng:2.63,alt:.32},
+ {id:'kouande',name:'Kouandé',region:'Atacora',country:'Bénin',continent:'Afrique',lat:10.33,lng:1.69,alt:.32},
+ {id:'dassa',name:'Dassa-Zoumè · Glazoué',region:'Collines',country:'Bénin',continent:'Afrique',lat:7.78,lng:2.18,alt:.32},
+ {id:'calavi',name:'Abomey-Calavi',region:'Atlantique',country:'Bénin',continent:'Afrique',lat:6.45,lng:2.35,alt:.32},
+ {id:'benin',name:'Échelle nationale',region:'Tout le pays',country:'Bénin',continent:'Afrique',lat:8.7,lng:2.75,alt:.6},
+ {id:'reunion',name:'La Réunion',region:'Océan Indien',country:'France (outre-mer)',continent:'Afrique',lat:-21.12,lng:55.53,alt:.35},
+ {id:'limoges',name:'Limoges',region:'Nouvelle-Aquitaine',country:'France',continent:'Europe',lat:45.83,lng:1.26,alt:.45},
+ {id:'saclay',name:'Paris-Saclay (en ligne)',region:'Île-de-France',country:'France',continent:'Europe',lat:48.71,lng:2.17,alt:.45},
+ {id:'hdf',name:'Lille · Dunkerque',region:'Hauts-de-France',country:'France',continent:'Europe',lat:50.83,lng:2.72,alt:.45},
+ {id:"brazza",name:"Brazzaville (en ligne)",region:"Brazzaville",country:"République du Congo",continent:"Afrique",lat:-4.27,lng:15.24,alt:0.4},
+ {id:"kinshasa",name:"Kinshasa (en ligne)",region:"Kinshasa",country:"RD Congo",continent:"Afrique",lat:-4.4,lng:15.4,alt:0.4},
+ {id:"paris",name:"Paris (en ligne)",region:"Île-de-France",country:"France",continent:"Europe",lat:48.86,lng:2.35,alt:0.45},
+ {id:"toulouse",name:"Toulouse (en ligne)",region:"Occitanie",country:"France",continent:"Europe",lat:43.6,lng:1.44,alt:0.45},
+ {id:"lausanne",name:"Lausanne (en ligne)",region:"Vaud",country:"Suisse",continent:"Europe",lat:46.52,lng:6.63,alt:0.45},
+ {id:"london",name:"Londres (en ligne)",region:"Angleterre",country:"Royaume-Uni",continent:"Europe",lat:51.5,lng:-0.12,alt:0.45},
+ {id:"quebec",name:"Québec · Montréal",region:"Québec",country:"Canada",continent:"Amérique du Nord",lat:46.81,lng:-71.21,alt:0.6},
+ {id:"newyork",name:"New York (en ligne)",region:"New York",country:"États-Unis",continent:"Amérique du Nord",lat:40.71,lng:-74.0,alt:0.6}
+];
+const PROJ=[
+ {id:'thermo',p:'reunion',type:'Recherche',year:'2026',title:'Chaleur et santé mentale à La Réunion (2018–2023)',
+  role:"Stage de recherche de Master 1 à EPIMACT (Inserm U1094 / IRD U270), en partenariat avec l'ARS La Réunion. Encadrement : Dr Farid Boumediene, Dr Fabien Boux, Dr Thibaut Gellé.",
+  summary:"Étude observationnelle en séries temporelles mensuelles reliant les variations thermiques à quatre indicateurs de santé mentale : séjours hospitaliers avec un diagnostic psychiatrique (PMSI-MCO), passages aux urgences psychiatriques (RPU), délivrances de psychotropes (SNDS) et mortalité. Données agrégées par mois, mises à disposition par l'ARS La Réunion ; étude écologique, qui ne permet pas de conclure à un lien causal.",
+  results:["Séjours avec diagnostic psychiatrique : +18,6 % par écart-type de Tmax (IRR = 1,19 ; IC 95 % 1,08–1,30 ; p < 0,001)","Effet maximal en été (IRR = 1,29 ; IC 95 % 1,09–1,52) et lors des mois de chaleur extrême, Tmax > P95 (IRR = 1,15 ; p = 0,038)","Passages aux urgences psychiatriques : association inverse (IRR = 0,87 ; IC 95 % 0,82–0,92 ; p < 0,001), contre-intuitive et discutée dans le mémoire","Mortalité toutes causes : association inverse (IRR = 0,83 ; IC 95 % 0,78–0,88), à interpréter avec prudence (pic COVID de janvier 2022) ; pas d'effet significatif sur les délivrances de psychotropes"],
+  methods:["Données Météo-France (5 stations) et Heat Index, appariées aux données de santé","Anomalies standardisées (z-scores) et classes de percentiles","Corrélations de Spearman","Régressions quasi-Poisson ajustées sur la saisonnalité et la tendance, analyses par saison","Choix du meilleur indicateur thermique par le QAIC"],tools:['R'],code:['zscore','qp','spearman'],docs:[{t:'Mémoire de Master 1 (PDF, 36 pages)',u:'Memoire M1 Armel Kanhonou.pdf'}]},
+ {id:'m1',p:'limoges',type:'Formation',year:'2025–2026',title:'Master 1 Santé publique, Université de Limoges',
+  role:"Parcours Transition épidémiologique et santé mondiale.",summary:"Biostatistique et modélisation, conception de bases de données (Epi Info, KoboCollect, R), investigation d'épidémies, éthique et droit de la santé. Le stage de recherche du M1 porte sur La Réunion : ouvrez ce point pour le détail.",methods:[],tools:['R','Epi Info','KoboCollect'],code:[],docs:[{t:'Maquette du Master 1 Santé publique (PDF)',u:'https://unilim.fr/wp-content/uploads/DELIB CFVU ET DOSSIER MCCC 2023 2024//SANTE/Rglt et MCC M1_Sante_Publique 2024-2025.pdf'},{t:"Site de l'Université de Limoges",u:'https://www.unilim.fr'}]},
+ {id:'spf',p:'limoges',type:'Engagement',year:'2026',title:'Service civique au Secours Populaire Français',
+  role:'Pôle bénévolat, Limoges.',summary:"Organisation des équipes de bénévoles et de leur déploiement. Documentation de l'organisation en tableaux de référence pour quatre pôles : accès aux droits vitaux, éducation populaire, insertion, solidarité internationale.",methods:[],tools:[],code:[]},
+ {id:'m2',p:'hdf',type:'Formation',year:'2026–2027',title:'Master 2 Data Science en Santé, Université de Lille',
+  role:'Étudiant.',summary:"Travaux de l'option Data versionnés sur GitHub (organisation Lille-Health-Data-Science). Conception de « Parcours DSS », une application d'apprentissage qui réunit les cours de M1 et de M2 avec une progression hiérarchisée.",methods:[],tools:['R','Python','SQL','Git / GitHub'],code:[],docs:[{t:'Plaquette du parcours Data Science en Santé (PDF)',u:'https://ufr3s.univ-lille.fr/fileufr3s/user_upload/ufr3s-formations/ingenierie/Master-SP-Parcours-DSS_2026-08-27.pdf'},{t:"Site de l'UFR3S, Université de Lille",u:'https://ufr3s.univ-lille.fr/formation-initiale'},{t:'Dépôt GitHub de l’option Data',u:'https://github.com/Armel-Mahutin/kanhonou.armel.optiondata2026'},{t:'Profil GitHub',u:'https://github.com/Armel-Mahutin'}]},
+ {id:'esl',p:'hdf',type:'Alternance',year:'2026–2027',title:"Chargé d'études santé-environnement, Espace Santé du Littoral",
+  role:"Alternant (contrat d'apprentissage), Dunkerque.",summary:"Mission principale : actualiser le diagnostic territorial de santé de la Communauté urbaine de Dunkerque et de la Communauté de communes des Hauts de Flandre (données 2017–2022), de la collecte des données auprès des partenaires à l'analyse des indicateurs et à la rédaction.",methods:[],tools:[],code:[]},
+ {id:'anx',p:'parakou',type:'Recherche',year:'2024–2025',title:"Anxiété chez les étudiants en sciences médicales et paramédicales, Université de Parakou",
+  role:"Mémoire de Licence professionnelle Surveillance épidémiologique, ENATSE (noté 16/20).",summary:"Enquête transversale auprès de 438 étudiants des trois entités de santé de l'université (participation de 95 %).",
+  results:["Anxiété probable (GAD-7 ≥ 10, seuil de dépistage recommandé) : 24,2 % (106/438 ; IC 95 % 20,3–28,5)","Symptômes au moins légers (GAD-7 ≥ 5) : 63,2 % (277/438 ; IC 95 % 58,5–67,8), dont légers 39,0 %, modérés 17,4 %, sévères 6,8 %"],
+  methods:["Questionnaire électronique sous KoboCollect","Échelle GAD-7","Calcul de la taille d'échantillon (formule de Schwartz)","Régression logistique multinomiale des facteurs associés"],tools:['KoboCollect','Python'],code:['prev','multinom'],docs:[{t:'Dépôt GitHub de l’analyse (Python)',u:'https://github.com/Armel-Mahutin/analyse-anxiete-etudiants-parakou'}]},
+ {id:'perf',p:'parakou',type:'Appui méthodologique',year:'2026',title:"Management et performance des formations sanitaires, zone Parakou–N'Dali",
+  role:"Appui méthodologique et statistique à un mémoire de Master 2.",summary:"Outils de collecte, chronogramme et budget détaillé ; analyse des données sous Python et rédaction des résultats.",methods:['Outils de collecte de données','Diagramme de Gantt et budget','Analyse statistique sous Python'],tools:['Python'],code:['chi2']},
+ {id:'hbv',p:'kouande',type:'Appui méthodologique',year:'2026',title:'Position sociale et hépatite B chez les donneurs de sang, Hôpital de zone de Kouandé',
+  role:"Appui méthodologique et statistique à un mémoire.",summary:"Mesure de la position sociale ajoutée au questionnaire, digitalisation pour la collecte, analyse des données de 453 donneurs et carte du cadre d'étude.",methods:["Échelle subjective de statut social de MacArthur (1 à 10)","Questionnaire KoboToolbox / ODK","Analyses menées en double, sous Python et sous R","Cartographie du cadre d'étude"],tools:['Python','R','KoboToolbox / ODK'],code:['kobo','logit']},
+ {id:'dassa',p:'dassa',type:'Stage',year:'2024',title:'Stage académique, Hôpital de Zone de Dassa-Glazoué',
+  role:'Stagiaire en surveillance épidémiologique.',summary:"Participation à des enquêtes de terrain sur des épidémies locales, collecte et analyse de données épidémiologiques, contribution aux rapports et aux recommandations pour les interventions de santé publique.",methods:['Investigation de terrain','Collecte et analyse de données épidémiologiques','Rapports et recommandations'],tools:[],code:[]},
+ {id:'chuas',p:'calavi',type:'Stage',year:'2023',title:'Stage professionnel, CHU de Zone AS',
+  role:'Stagiaire en information sanitaire.',summary:"Planification et exécution d'activités de santé, collecte et analyse de données épidémiologiques, gestion de l'information sanitaire, contribution aux rapports et aux recommandations.",methods:['Gestion de l’information sanitaire','Indicateurs de morbidité, mortalité, incidence et prévalence'],tools:[],code:[]},
+ {id:'bac',p:'calavi',type:'Formation',year:'2019–2022',title:'Baccalauréat scientifique (série D), Complexe Scolaire Sainte Félicité',
+  role:'Enseignement secondaire, série scientifique.',summary:"Baccalauréat série D obtenu en 2022, puis entrée à l'ENATSE de l'Université de Parakou.",methods:[],tools:[],code:[]},
+ {id:'lp',p:'parakou',type:'Formation',year:'2022–2025',title:'Licence professionnelle Surveillance épidémiologique, ENATSE – Université de Parakou',
+  role:'Mention Bien.',summary:"École nationale de formation des techniciens supérieurs en santé publique et en surveillance épidémiologique : épidémiologie descriptive, analytique et d'investigation, surveillance, statistique inférentielle (17/20), méthodologie et éthique de la recherche, EpiData.",methods:[],tools:['EpiData'],code:[],docs:[{t:"Site de l'Université de Parakou",u:'http://www.univ-parakou.bj'}]},
+ {id:'mooc',p:'saclay',type:'Formation',year:'2024',title:'Introduction à la statistique avec R (MOOC)',
+  role:'Université Paris-Saclay, sur la plateforme FUN MOOC.',summary:"Statistique avec R, du descriptif aux modèles : tests, régressions linéaire et logistique, données de survie.",methods:[],tools:['R'],code:['prev','logit'],docs:[{t:'Page du cours sur FUN MOOC',u:'https://www.fun-mooc.fr/fr/cours/introduction-a-la-statistique-avec-r/'}]},
+ {id:'cps',p:'benin',type:'Protocole',year:'',title:'Chimioprévention du paludisme saisonnier (CPS)',
+  role:'Conception et présentation du protocole.',summary:"Protocole d'étude intégrant l'analyse de survie, le calcul de la taille d'échantillon et un budget prévisionnel.",methods:['Courbes de Kaplan-Meier','Modèle de Cox','Nombre d’événements par la formule de Schoenfeld'],tools:[],code:['survie','schoenfeld']},
+ {id:'esp',p:'benin',type:'Engagement',year:'En création',title:'Epi Santé Project',
+  role:"Membre de l'équipe fondatrice d'une association de recherche appliquée en santé publique.",summary:"Produire des données fiables pour orienter les décisions de santé au Bénin et en Afrique de l'Ouest : études épidémiologiques, analyse de données, accompagnement académique et formations, en santé mentale, maladies infectieuses et systèmes de santé.",methods:[],tools:[],code:[]},
+ {id:"pev",p:"brazza",type:'Certification',year:"2026",title:"Certification Master, gestion du Programme élargi de vaccination",
+  role:"OMS, Bureau régional de l'Afrique : formation des cadres de niveau intermédiaire (MLM).",summary:"Quinze modules couvrant tout le cycle d'un programme de vaccination : planification, coûts et financement, chaîne du froid, gestion des stocks, surveillance des maladies évitables par la vaccination, sécurité vaccinale, supervision formative et revue de programme.",methods:[],tools:[],code:[]},
+ {id:"opssurv",p:"kinshasa",type:'Certification',year:"2026",title:"Surveillance épidémiologique et riposte aux épidémies",
+  role:"Organisme du Partenariat en Santé (RDC), pôle d'épidémiologistes de terrain.",summary:"Organisation de la surveillance, détection des signaux, investigation et riposte aux épidémies.",methods:[],tools:[],code:[]},
+ {id:"opspalu",p:"kinshasa",type:'Certification',year:"2026",title:"Prévention du paludisme : comprendre, prévenir et agir",
+  role:"Organisme du Partenariat en Santé (RDC), spécialistes en santé communautaire.",summary:"Épidémiologie du paludisme et stratégies de prévention à l'échelle des communautés.",methods:[],tools:[],code:[]},
+ {id:"opsgouv",p:"kinshasa",type:'Certification',year:"2026",title:"Gouvernance, coordination des partenariats et innovation en santé",
+  role:"Organisme du Partenariat en Santé (RDC), collège d'experts en gouvernance sanitaire.",summary:"Pilotage des systèmes de santé, coordination des partenaires et innovation au service de la santé publique.",methods:[],tools:[],code:[]},
+ {id:"pasteur",p:"paris",type:'Certification',year:"2026",title:"Gestion de la recherche en préparation et riposte aux épidémies",
+  role:"Pasteur Network, sur la plateforme FUN MOOC.",summary:"Rôle des gestionnaires de recherche, parties prenantes, cadres juridiques et réglementaires, éthique et équité de la recherche en contexte d'épidémie.",methods:[],tools:[],code:[]},
+ {id:"ccomptes",p:"paris",type:'Certification',year:"2026",title:"Évaluer les politiques publiques",
+  role:"Cour des comptes, sur la plateforme FUN MOOC.",summary:"Caractériser une évaluation, juger de la qualité d'un indicateur, mesurer l'impact d'une action publique et formuler des recommandations opérationnelles.",methods:[],tools:[],code:[]},
+ {id:"imt",p:"saclay",type:'Certification',year:"2026",title:"Fondamentaux pour le Big Data",
+  role:"Institut Mines-Télécom, sur la plateforme FUN MOOC.",summary:"Limites des bases relationnelles face aux données massives, Python et NumPy, bases statistiques, optimisation et régression, appliquées au perceptron.",methods:[],tools:[],code:[]},
+ {id:"vss",p:"saclay",type:'Certification',year:"2026",title:"Agir contre les violences sexistes et sexuelles",
+  role:"Université Paris-Saclay, sur la plateforme FUN MOOC.",summary:"Repérer les violences sexistes et sexuelles, savoir réagir comme témoin ou comme victime, et les prévenir.",methods:[],tools:[],code:[]},
+ {id:"psy",p:"toulouse",type:'Certification',year:"2024",title:"Introduction à la psychologie à l'Université",
+  role:"Université Fédérale de Toulouse Midi-Pyrénées, sur la plateforme FUN MOOC.",summary:"Objets, méthodes et champs d'application de la psychologie : une base utile pour la recherche en santé mentale.",methods:[],tools:[],code:[]},
+ {id:"tdh",p:"lausanne",type:'Certification',year:"2026",title:"Protection des droits humains et de l'espace civique en Afrique",
+  role:"Terre des hommes Lausanne, sur la plateforme FUN MOOC.",summary:"Situation des droits humains en Afrique, cadres juridiques nationaux et régionaux, rôle de la société civile et mécanismes de protection.",methods:[],tools:[],code:[]},
+ {id:"kclai",p:"london",type:'Certification',year:"2026",title:"Intelligence artificielle appliquée à la recherche en santé",
+  role:"King's College London, Innovation Scholars Programme.",summary:"Usages, limites et enjeux éthiques de l'intelligence artificielle dans la recherche en santé.",methods:[],tools:[],code:[]},
+ {id:"khp",p:"london",type:'Certification',year:"2026",title:"Alcool et santé physique et mentale",
+  role:"King's Health Partners, Londres.",summary:"Effets de l'alcool sur la santé physique et mentale, repérage et prévention.",methods:[],tools:[],code:[]},
+ {id:"rise",p:"london",type:'Certification',year:"2026",title:"Programme de management RISE",
+  role:"South East London Integrated Care System (NHS).",summary:"Leadership de soi, dynamique d'équipe, inclusion et équité, leadership bienveillant, pensée systémique et partenariats.",methods:[],tools:[],code:[]},
+ {id:"inspqq",p:"quebec",type:'Certification',year:"2026",title:"Programme de formation sur la qualité à portée institutionnelle",
+  role:"Institut national de santé publique du Québec (INSPQ).",summary:"Démarche qualité d'une institution de santé publique, sur cinq mois.",methods:[],tools:[],code:[]},
+ {id:"inspqd",p:"quebec",type:'Certification',year:"2026",title:"Adapter nos interventions aux réalités des personnes de la diversité sexuelle et de genre",
+  role:"INSPQ et École de santé publique de l'Université de Montréal.",summary:"Comprendre les réalités des personnes de la diversité sexuelle et de genre, de leurs familles et de leurs proches, et adapter les interventions de santé publique.",methods:[],tools:[],code:[]},
+ {id:"inspqw",p:"quebec",type:'Certification',year:"2025–2026",title:"Webinaires de santé publique de l'INSPQ",
+  role:"Institut national de santé publique du Québec : dix webinaires suivis.",summary:"Changements climatiques et santé, santé mentale et prévention du suicide, prévention et contrôle des infections.",results:["Oct. 2025 · S'outiller pour l'adaptation équitable aux changements climatiques : un continuum pour soutenir la réflexion", "Janv. 2026 · Prévention du suicide en contexte scolaire : agir dans une perspective de santé publique", "Févr. 2026 · Alimentation et changements climatiques : les systèmes alimentaires territoriaux comme levier pour la résilience des communautés", "Févr. 2026 · Ventes de produits de vapotage et de tabac au Québec après l'interdiction des liquides aromatisés", "Févr. 2026 · Usage des écrans, santé et bien-être : quelles sont les perceptions des jeunes ?", "Févr. 2026 · Santé mentale en contexte périnatal : déterminants communautaires et structurels", "2026 · De l'action à la mesure d'impact : rendre les projets d'accès aux aliments sains plus évaluables", "Oct. 2026 · Fièvres hémorragiques virales : de la suspicion à la prise en charge sécuritaire", "Oct. 2026 · Éveiller sans alarmer, mobiliser sans épuiser : repères pour une communication climatique responsable", "Nov. 2026 · Traduire la science pour une action climatique qui favorise la santé et l'équité"],methods:[],tools:[],code:[]},
+ {id:"dsa",p:"newyork",type:'Certification',year:"2026",title:"Certified Data Scientist Associate",
+  role:"DataCamp, certification de carrière.",summary:"Examen pratique et théorique : préparation des données, statistiques, apprentissage automatique, Python et SQL.",methods:[],tools:[],code:[]}
+];
+const M=[
+ {id:'prev',lang:'R',name:'Prévalence et IC à 95 %',desc:"Fréquence d'un événement binaire avec un intervalle de confiance exact (Clopper-Pearson).",code:`library(dplyr)
+
+# GAD-7 : le seuil de 10 est le seuil de dépistage recommandé (Spitzer, 2006) ;
+# le seuil de 5 ne repère que des symptômes au moins légers.
+prevalence <- function(seuil) {
+  res <- donnees |>
+    summarise(n = sum(!is.na(gad7)), cas = sum(gad7 >= seuil, na.rm = TRUE))
+  test <- binom.test(res$cas, res$n)
+  sprintf("GAD-7 >= %d : %.1f %% [IC 95 %% : %.1f – %.1f]", seuil,
+          100 * res$cas / res$n, 100 * test$conf.int[1], 100 * test$conf.int[2])
+}
+prevalence(10)   # anxiété probable (indicateur principal)
+prevalence(5)    # symptômes au moins légers`},
+ {id:'multinom',lang:'R',name:'Régression logistique multinomiale',desc:"Facteurs associés à une issue à plusieurs niveaux. L'issue étant ordonnée, on teste d'abord le modèle ordinal ; le multinomial est retenu si l'hypothèse des odds proportionnels est rejetée.",code:`library(nnet)
+
+# GAD-7 : 0-4 minimale, 5-9 légère, 10-14 modérée, 15-21 sévère
+d$gad7 <- rowSums(d[, paste0("gad", 1:7)])
+d$anxiete <- cut(d$gad7, c(-Inf, 4, 9, 14, Inf),
+                 labels = c("minimale", "légère", "modérée", "sévère"))
+
+# 1) Issue ordonnée : modèle ordinal (odds proportionnels) en premier
+library(MASS)
+mo <- polr(anxiete ~ sexe + age + filiere + stress, data = d, Hess = TRUE)
+# brant::brant(mo) : si l'hypothèse des odds proportionnels est rejetée,
+# on passe au modèle multinomial, plus souple
+
+# 2) Modèle multinomial
+m <- multinom(anxiete ~ sexe + age + filiere + stress, data = d)
+z <- summary(m)$coefficients / summary(m)$standard.errors
+round(exp(coef(m)), 2)              # rapports de risques relatifs
+round(2 * (1 - pnorm(abs(z))), 3)   # p (test de Wald)`},
+ {id:'desc',lang:'R',name:'Tableau descriptif reproductible',desc:'Un tableau 1 prêt à publier, régénéré à chaque mise à jour des données.',code:`library(dplyr)
+library(gtsummary)
+
+donnees |>
+  select(groupe, age, sexe, niveau_etude) |>
+  tbl_summary(by = groupe, missing = "ifany") |>
+  add_p() |>        # test adapté au type de chaque variable
+  bold_labels()`},
+ {id:'chi2',lang:'Python',name:'Tableau croisé et test du χ²',desc:"Association entre deux variables qualitatives, avec contrôle des effectifs attendus.",code:`import pandas as pd
+from scipy.stats import chi2_contingency
+
+tab = pd.crosstab(df["exposition"], df["issue"])
+chi2, p, ddl, attendus = chi2_contingency(tab)
+
+print(tab)
+print(f"χ² = {chi2:.2f}, ddl = {ddl}, p = {p:.3f}")
+if (attendus < 5).any():
+    print("Effectifs attendus < 5 : préférer le test exact de Fisher")`},
+ {id:'kobo',lang:'Python',name:'Nettoyage d’un export KoboToolbox',desc:'Noms de colonnes, doublons de soumission et contrôles de cohérence avant analyse.',code:`import pandas as pd
+
+df = pd.read_excel("export_kobo.xlsx")
+
+# "groupe/variable" -> "variable"
+df.columns = [c.split("/")[-1] for c in df.columns]
+df = df.drop_duplicates(subset="_uuid")
+
+hors_plage = df[(df["age"] < 18) | (df["age"] > 65)]
+manquants = df.isna().mean().sort_values(ascending=False)
+
+print(f"{len(df)} fiches, {len(hors_plage)} âges hors plage")
+print(manquants.head(10))`},
+ {id:'logit',lang:'Python',name:'Régression logistique et odds ratios',desc:'Facteurs associés à une issue binaire : odds ratios ajustés, et rapports de prévalence (Poisson robuste) quand l’issue est fréquente.',code:`import numpy as np
+import pandas as pd
+import statsmodels.formula.api as smf
+
+# issue codée 0 / 1
+m = smf.logit("issue ~ C(classe_statut) + age + C(sexe)", data=df).fit()
+
+ic = np.exp(m.conf_int())
+ors = pd.DataFrame({
+    "OR": np.exp(m.params),
+    "IC 2,5 %": ic[0],
+    "IC 97,5 %": ic[1],
+    "p": m.pvalues,
+}).round(3)
+print(ors)
+
+# Issue fréquente (> 10 %) : l'OR surestime le risque relatif.
+# Rapport de prévalence par régression de Poisson à variance robuste
+import statsmodels.api as sm
+pr = smf.glm("issue ~ C(classe_statut) + age + C(sexe)", data=df,
+             family=sm.families.Poisson()).fit(cov_type="HC0")
+print(np.exp(pr.params).round(3))`},
+ {id:'zscore',lang:'R',name:'Anomalies standardisées et percentiles',desc:"Retirer la saisonnalité d'une exposition climatique, puis la classer en froid, normal et chaud.",code:`library(dplyr)
+
+d <- d |>
+  group_by(mois) |>                       # mois calendaire 1 à 12
+  mutate(tmax_z = (tmax - mean(tmax, na.rm = TRUE)) /
+                  sd(tmax, na.rm = TRUE)) |>
+  ungroup() |>
+  mutate(classe = cut(tmax_z,
+           breaks = quantile(tmax_z, c(0, .10, .90, 1), na.rm = TRUE),
+           include.lowest = TRUE,
+           labels = c("< P10", "P10-P90", "> P90")),
+         classe = relevel(classe, ref = "P10-P90"))`},
+ {id:'qp',lang:'R',name:'Régression quasi-Poisson en séries temporelles',desc:"Taux mensuels selon l'exposition, ajustés sur la saison et la tendance, avec contrôle de la surdispersion et de l'autocorrélation ; effet exprimé en IRR.",code:`d$temps <- seq_len(nrow(d))
+
+# Offset : taille de la population, pour modéliser un taux plutôt qu'un compte
+m <- glm(cas ~ tmax_z + factor(mois) + temps + offset(log(pop)),
+         family = quasipoisson, data = d)
+
+summary(m)$dispersion        # paramètre de surdispersion (phi > 1 ?)
+
+# IRR pour une hausse d'un écart-type de Tmax, IC 95 %
+round(exp(cbind(IRR = coef(m), confint.default(m)))["tmax_z", ], 3)
+
+# Autocorrélation résiduelle
+r <- residuals(m, type = "deviance")
+acf(r, main = "ACF des résidus de déviance")
+Box.test(r, lag = 12, type = "Ljung-Box")
+
+# Sensibilité : ajout du résidu décalé d'un mois
+d$r_l1 <- c(NA, head(r, -1))
+m_ar <- update(m, . ~ . + r_l1)
+round(exp(cbind(IRR = coef(m_ar), confint.default(m_ar)))["tmax_z", ], 3)
+
+# Analyse stratifiée par saison
+by(d, d$saison, function(s)
+  exp(coef(glm(cas ~ tmax_z + temps + offset(log(pop)),
+               family = quasipoisson, data = s)))["tmax_z"])`},
+ {id:'gam',note:['gamNote','Modèle de départ : pas encore mobilisé dans les travaux présentés ici.'],lang:'R',name:'Relation non linéaire par GAM',desc:"Forme de la relation exposition–santé et repérage d'un seuil.",code:`library(mgcv)
+
+m <- gam(cas ~ s(tmax, k = 5) + s(temps, k = 10),
+         family = quasipoisson, data = d, method = "REML")
+
+summary(m)
+plot(m, select = 1, shade = TRUE,
+     xlab = "Tmax (°C)", ylab = "Effet lissé (échelle log)")`},
+ {id:'spearman',lang:'R',name:'Corrélation de Spearman',desc:'Association monotone entre deux séries, en exploration seulement : sur des séries temporelles, le p-value n’est pas valide car les observations successives ne sont pas indépendantes.',code:`# Exploration seulement : sur des séries temporelles, les observations
+# successives ne sont pas indépendantes, donc le p-value n'est pas valide.
+# Pour tester l'association, utiliser la régression quasi-Poisson.
+ct <- cor.test(d$tmax, d$cas, method = "spearman", exact = FALSE)
+sprintf("rho = %.2f ; p = %.3f", ct$estimate, ct$p.value)`},
+ {id:'dlnm',rep:['https://github.com/Armel-Mahutin/chaleur-sante-dlnm','dlnmRep','le projet sur données simulées (GitHub)'],lang:'R',name:'Exposition décalée (DLNM)',desc:"Effets retardés et non linéaires de la chaleur sur des données journalières (décalages de 0 à 7 jours, 14 et 21 en sensibilité).",code:`library(dlnm)
+library(splines)
+
+n_annees <- length(unique(format(d$date, "%Y")))
+# Chaleur : effets surtout immédiats, décalages de 0 à 7 jours
+# (14 et 21 jours en analyse de sensibilité)
+cb <- crossbasis(d$tmax, lag = 7,
+                 argvar = list(fun = "ns", df = 3),
+                 arglag = list(fun = "ns", knots = logknots(7, 2)))
+
+m <- glm(cas ~ cb + ns(temps, df = 7 * n_annees) + factor(jour_semaine),
+         family = quasipoisson, data = d)
+
+pred <- crosspred(cb, m, cen = median(d$tmax, na.rm = TRUE), by = 0.5)
+plot(pred, "overall", xlab = "Tmax (°C)", ylab = "RR cumulé (lag 0–7)")`},
+ {id:'survie',lang:'R',name:'Kaplan-Meier et modèle de Cox',desc:"Prévu dans un protocole : courbes de survie, test du log-rank, hazard ratios et vérification des risques proportionnels.",code:`library(survival)
+
+km <- survfit(Surv(temps, evenement) ~ bras, data = d)
+plot(km, col = c("#3f7f86", "#d98c74"),
+     xlab = "Jours", ylab = "Survie sans événement")
+survdiff(Surv(temps, evenement) ~ bras, data = d)   # log-rank
+
+cox <- coxph(Surv(temps, evenement) ~ bras + age, data = d)
+summary(cox)     # HR = exp(coef)
+cox.zph(cox)     # risques proportionnels`},
+ {id:'schoenfeld',lang:'R',name:'Nombre d’événements (Schoenfeld)',desc:"Prévu dans un protocole : nombre d’événements nécessaires pour détecter un hazard ratio donné.",code:`nb_evenements <- function(hr, alpha = 0.05, puissance = 0.80, p = 0.5) {
+  # p : proportion de sujets dans le bras exposé
+  ceiling((qnorm(1 - alpha / 2) + qnorm(puissance))^2 /
+            (p * (1 - p) * log(hr)^2))
+}
+
+nb_evenements(hr = 0.70)   # 247 événements`}
+];
+
+const EXPS=[
+ {b:'Santé-environnement',t:"Chargé d'études santé-environnement",o:'Espace Santé du Littoral',l:'Dunkerque',d:'2026 – 2027',x:"Actualisation du diagnostic territorial de santé du Dunkerquois (CUD et CCHF, données 2017–2022) : collecte auprès des partenaires, indicateurs, analyse et rédaction.",p:'hdf',i:'esl'},
+ {b:'Climat et santé mentale',t:'Stagiaire de recherche en épidémiologie',o:'EPIMACT, Inserm U1094 – IRD U270',l:'Limoges · La Réunion',d:'9 mars – 24 avril 2026',x:"Séries temporelles mensuelles 2018–2023 (agrégats ARS : PMSI-MCO, RPU, SNDS, mortalité ; Météo-France) ; régressions quasi-Poisson sous R : +18,6 % de séjours avec diagnostic psychiatrique par écart-type de Tmax (IRR 1,19 ; IC 95 % 1,08–1,30).",p:'reunion',i:'thermo'},
+ {b:'Appui statistique',t:'Appui méthodologique et statistique',o:'Études de terrain en santé et en gestion',l:'Bénin, à distance',d:'2026',x:"Hépatite B et position sociale chez 453 donneurs de sang (Kouandé), performance des formations sanitaires (Parakou–N'Dali) : collecte, Python et R.",p:'kouande',i:'hbv'},
+ {b:'Santé mentale',t:'Investigateur principal, mémoire de Licence',o:'ENATSE, Université de Parakou',l:'Parakou',d:'2024 – 2025',x:"Enquête auprès de 438 étudiants en santé (KoboCollect, GAD-7) : 24,2 % d'anxiété probable (106/438, score ≥ 10) et 63,2 % avec des symptômes au moins légers ; régression logistique multinomiale. Mémoire noté 16/20.",p:'parakou',i:'anx'},
+ {b:'Santé communautaire',t:'Diagnostic communautaire participatif',o:'Village de Vêdji',l:'Bénin',d:'2023 – 2024',x:"Consultation des habitants, priorisation des problèmes de santé par la méthode de Hanlon, stratégies d'intervention.",p:null},
+ {b:'Investigation de terrain',t:'Stage académique',o:'Hôpital de Zone de Dassa-Glazoué',l:'Bénin',d:'2024',x:"Enquêtes de terrain sur des épidémies locales, collecte et analyse de données épidémiologiques, rapports et recommandations de santé publique.",p:'dassa',i:'dassa'},
+ {b:'Information sanitaire',t:'Stage professionnel',o:'CHU de Zone AS',l:'Bénin',d:'2023',x:"Planification et exécution d'activités de santé, collecte et analyse de données épidémiologiques, gestion de l'information sanitaire.",p:'calavi',i:'chuas'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
+const byId=Object.fromEntries(M.map(m=>[m.id,m]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+const I18=window.I18N||{};const LANGS=['fr','en','zh','ar'];
+let LANG=(()=>{try{const q=new URLSearchParams(location.search).get('lang');if(LANGS.includes(q))return q}catch(_){}
+  try{const v=localStorage.getItem('lang');if(LANGS.includes(v))return v}catch(_){}
+  const n=(navigator.language||'fr').slice(0,2);return LANGS.includes(n)?n:'fr'})();
+const D=()=>LANG==='fr'?null:I18[LANG];
+const W=t=>{const d=D();return (d&&d.w&&d.w[t])||t};
+const U=(k,fb)=>{const d=D();return (d&&d.dyn&&d.dyn[k]!=null)?d.dyn[k]:fb};
+const P=j=>{const d=D();return d&&d.proj&&d.proj[j.id]?Object.assign({},j,d.proj[j.id]):j};
+const Mn=m=>{const d=D();const t=d&&d.m&&d.m[m.id];return t?{name:t[0],desc:t[1]}:{name:m.name,desc:m.desc}};
+const FR={};document.querySelectorAll('[data-i18n]').forEach(el=>{FR[el.dataset.i18n]=el.innerHTML});
+const countries=[...new Set(PLACES.map(p=>p.country))];
+function renderExps(){const d=D();$('#exps').innerHTML=EXPS.map((e0,ix)=>{const e=d&&d.exps&&d.exps[ix]?Object.assign({},e0,d.exps[ix]):e0;return `<article class="exp"><span class="badge">${esc(e.b)}</span><h4>${esc(e.t)}</h4>
+  <div class="meta"><span>${ic('case')}${esc(e.o)}</span><span>${ic('pin')}${esc(e.l)}</span><span>${ic('cal')}${esc(e.d)}</span></div><p>${esc(e.x)}</p>
+  ${e.p?`<p style="margin-top:10px"><button class="back" data-goexp="${e.i}">${U('seeGlobe','Voir sur le globe →')}</button></p>`:''}</article>`}).join('')}
+
+const codeBlock=m=>`<div class="code"><div class="codehead"><span><span class="lang">${m.lang}</span> · ${U('generic','code générique')}</span><button class="copy" data-copy="${m.id}">${U('copy','Copier')}</button></div><pre><code>${esc(m.code)}</code></pre></div>`;
+function selectPre(b){const pre=b.closest('.code').querySelector('pre');const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Ctrl+C'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const txt=byId[b.dataset.copy].code;
+  const ok=()=>{b.textContent=U('copied','Copié');setTimeout(()=>b.textContent=U('copy','Copier'),1600)};
+  try{navigator.clipboard.writeText(txt).then(ok,()=>selectPre(b))}catch(_){selectPre(b)}});
+
+const panel=$('#panel');let curPlace=null;
+function renderIndex(){
+  panelMode='index';curPlace=null;markPins();
+  const tree={};
+  PLACES.forEach(p=>{const c=tree[p.continent]||(tree[p.continent]={});const k=c[p.country]||(c[p.country]={});(k[p.region]||(k[p.region]=[])).push(p)});
+  panel.innerHTML=`<button class="pbtn" data-parcours>${ic('cap')}${esc(U('parcours','Parcours académique'))}</button><div class="k" style="margin-top:12px">${esc(U('panelIntro','Continent › pays › région › ville. Cliquez sur un lieu ou un point du globe.'))}</div>`+Object.entries(tree).map(([ct,cs])=>`<div class="cont">${esc(W(ct))}</div>`+Object.entries(cs).map(([c,rs])=>`<div class="ctry">${esc(W(c))}</div>`+Object.entries(rs).map(([r,ps])=>`<div class="reg">${esc(W(r))}</div><ul class="plist">${ps.map(p=>{const pr=PROJ.filter(x=>x.p===p.id);
+    return `<li><button data-place="${p.id}"><b>${esc(W(p.name))}</b><small>${pr.length} ${pr.length>1?U('works','travaux'):U('work','travail')} · ${esc([...new Set(pr.map(x=>W(x.type)))].join(', '))}</small></button></li>`}).join('')}</ul>`).join('')).join('')).join('');
+}
+const docsHtml=j=>j.docs&&j.docs.length?`<div class="docs">${j.docs.map(d=>`<a href="${encodeURI(d.u)}" target="_blank" rel="noopener">${ic('case')}${esc(W(d.t))}</a>`).join('')}</div>`:'';
+const PARC=['bac','lp','mooc','m1','m2'];let panelMode='index';
+function renderParcours(){
+  panelMode='parcours';curPlace=null;markPins();
+  panel.innerHTML=`<button class="back" data-back>${esc(U('back','← Tous les lieux'))}</button><h3>${esc(U('parcours','Parcours académique'))}</h3><div class="k">${esc(U('parcoursIntro','Du baccalauréat au Master : cliquez sur une étape pour la voir sur le globe.'))}</div><ol class="tl">`+PARC.map(id=>{const j=P(PROJ.find(x=>x.id===id)),p=PLACES.find(x=>x.id===j.p);
+    return `<li><span class="badge">${esc(W(j.year))}</span><button class="tlb" data-goto="${id}"><b>${esc(j.title)}</b><small>${esc(W(p.name))} · ${esc(W(p.country))}</small></button>${docsHtml(j)}</li>`}).join('')+`</ol>`;
+  panel.scrollTop=0;
+}
+function renderPlace(pid,idx=0){panelMode='place';
+  const p=PLACES.find(x=>x.id===pid),pr=PROJ.filter(x=>x.p===pid),j=P(pr[idx]);curPlace=pid;markPins();
+  const list=(h,a)=>a&&a.length?`<div class="sec">${h}</div><ul>${a.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:'';
+  panel.innerHTML=`<button class="back" data-back>${esc(U('back','← Tous les lieux'))}</button><div class="crumb">${esc(W(p.continent))} › ${esc(W(p.country))} › ${esc(W(p.region))}</div><h3>${esc(W(p.name))}</h3>
+   ${pr.length>1?`<div class="tabs" role="tablist">${pr.map((x,i)=>`<button role="tab" aria-selected="${i===idx}" data-tab="${i}">${esc(W(x.type))}${x.year?' · '+esc(W(x.year)):''}</button>`).join('')}</div>`:'<div style="height:10px"></div>'}
+   <div class="det"><span class="badge">${esc(W(j.type))}${j.year?' · '+esc(W(j.year)):''}</span>
+   <h3>${esc(j.title)}</h3><p class="k">${esc(j.role)}</p><p>${esc(j.summary)}</p>
+   ${list(U('res','Résultats clés'),j.results)}${list(U('meth','Méthodes'),j.methods)}
+   ${j.tools.length?`<div class="sec">${U('tools','Outils')}</div><div class="pills">${j.tools.map(x=>`<span>${esc(W(x))}</span>`).join('')}</div>`:''}
+   ${j.docs&&j.docs.length?`<div class="sec">${U('docs','Documents')}</div>${docsHtml(j)}`:''}
+   ${j.code.length?`<div class="sec">${U('code','Code générique associé')}</div>${j.code.map(c=>`<div class="k" style="margin-top:10px">${esc(Mn(byId[c]).name)}</div>${codeBlock(byId[c])}`).join('')}`:''}</div>`;
+  panel.scrollTop=0;
+}
+panel.addEventListener('click',e=>{
+  if(e.target.closest('[data-parcours]')){renderParcours();reset();return}
+  const gt=e.target.closest('[data-goto]');if(gt){goProj(gt.dataset.goto);return}
+  const pl=e.target.closest('[data-place]');if(pl){go(pl.dataset.place);return}
+  if(e.target.closest('[data-back]')){renderIndex();reset();return}
+  const tb=e.target.closest('[data-tab]');if(tb)renderPlace(curPlace,+tb.dataset.tab);
+});
+function go(pid,idx=0){const p=PLACES.find(x=>x.id===pid);renderPlace(pid,idx);flyTo(p)}
+function goProj(id){const p=PROJ.find(x=>x.id===id);$('#interventions').scrollIntoView();go(p.p,PROJ.filter(x=>x.p===p.p).indexOf(p))}
+$('#exps').addEventListener('click',e=>{const b=e.target.closest('[data-goexp]');if(b)goProj(b.dataset.goexp)});
+
+const gEl=$('#globe');let world=null;
+const HOME={lat:18,lng:18,altitude:2.3};
+function markPins(){document.querySelectorAll('.gpin').forEach(b=>b.classList.toggle('on',b.dataset.id===curPlace))}
+const ROUTE=[{a:[6.45,2.35],b:[9.45,2.63]},{a:[9.45,2.63],b:[45.83,1.26]},{a:[45.83,1.26],b:[50.83,2.72]},{a:[45.83,1.26],b:[-21.12,55.53]}];
+try{
+  const G=window.Globe;
+  try{world=new G(gEl,{animateIn:!reduce})}catch(_){world=G()(gEl)}
+  world.globeImageUrl('earth.jpg').bumpImageUrl('relief.png').backgroundImageUrl('ciel.png')
+    .showAtmosphere(true).atmosphereColor('#8ec5ff').atmosphereAltitude(.2)
+    .htmlElementsData(PLACES).htmlLat('lat').htmlLng('lng').htmlAltitude(.012)
+    .htmlElement(d=>{const el=document.createElement('button');el.className='gpin';el.dataset.id=d.id;el.setAttribute('aria-label',W(d.name));el.innerHTML=`<span>${esc(W(d.name))}</span>`;el.style.pointerEvents='auto';el.addEventListener('click',ev=>{ev.stopPropagation();go(d.id)});return el})
+    .ringsData(PLACES).ringLat('lat').ringLng('lng').ringColor(()=>t=>`rgba(255,196,160,${1-t})`).ringMaxRadius(2).ringPropagationSpeed(1.4).ringRepeatPeriod(reduce?0:1500)
+    .arcsData(ROUTE).arcStartLat(d=>d.a[0]).arcStartLng(d=>d.a[1]).arcEndLat(d=>d.b[0]).arcEndLng(d=>d.b[1])
+    .arcColor(()=>['rgba(243,227,196,.95)','rgba(243,227,196,.25)']).arcStroke(.45).arcDashLength(.45).arcDashGap(.2).arcDashAnimateTime(reduce?0:3500)
+    .onZoom(pov=>gEl.classList.toggle('near',pov.altitude<.45));
+  const c=world.controls();c.autoRotate=!reduce;c.autoRotateSpeed=.35;
+  c.addEventListener('start',()=>{c.autoRotate=false;$('#hint').style.display='none'});
+  world.pointOfView(HOME);
+  const fit=()=>world.width(gEl.clientWidth).height(gEl.clientHeight);const ro=new ResizeObserver(fit);ro.observe(gEl);fit();
+  fetch('pays.json').then(r=>r.json()).then(g=>world.polygonsData(g.features).polygonCapColor(()=>'rgba(212,180,131,.22)').polygonSideColor(()=>'rgba(0,0,0,0)').polygonStrokeColor(()=>'#f3e3c4').polygonAltitude(.004)).catch(()=>{});
+}catch(err){world=null;gEl.innerHTML='<p style="padding:24px;color:#dfeaec">'+esc(U('fallback','Le globe 3D ne peut pas s’afficher sur cet appareil. La liste des lieux reste disponible à côté.'))+'</p>'}
+function flyTo(p){if(!world)return;world.controls().autoRotate=false;world.pointOfView({lat:p.lat,lng:p.lng,altitude:p.alt},reduce?0:1600)}
+function reset(){if(world)world.pointOfView(HOME,reduce?0:1300)}
+function zoomBy(f){if(!world)return;const v=world.pointOfView();world.controls().autoRotate=false;world.pointOfView({lat:v.lat,lng:v.lng,altitude:Math.min(4,Math.max(.12,v.altitude*f))},reduce?0:500)}
+$('#zin').onclick=()=>zoomBy(.6);$('#zout').onclick=()=>zoomBy(1/.6);
+$('#zreset').onclick=()=>{renderIndex();setFilter('');reset()};
+const FL=[['','Monde',null],['benin','Bénin',{lat:8.6,lng:2.3,alt:.3}],['france','France',{lat:46.6,lng:2.4,alt:.95}],['reunion','La Réunion',{lat:-21.12,lng:55.53,alt:.35}]];
+let curF='';function renderFilters(){const lab=U('filters',null);$('#filters').innerHTML=FL.map(([v,l],i)=>`<button class="btn" aria-pressed="${v===curF}" data-f="${v}">${esc(lab?lab[i]:l)}</button>`).join('')}renderFilters();
+function setFilter(v){curF=v;document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===v))}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=FL.find(x=>x[0]===b.dataset.f);setFilter(f[0]);renderIndex();if(f[2])flyTo(f[2]);else reset()});
+
+const usedIn=id=>PROJ.filter(p=>p.code.includes(id));
+function renderMeth(l){
+  $('#meth').innerHTML=M.filter(m=>!l||m.lang===l).map(m=>{const u=usedIn(m.id);
+    const t=Mn(m);return `<article class="mcard"><span class="lang" style="font-size:13px">${m.lang}</span><h4>${esc(t.name)}</h4><p>${esc(t.desc)}</p>
+    <div class="used">${u.length?esc(U('usedFor','Utilisé pour : '))+u.map(p=>`<button data-goto="${p.id}">${esc(W(PLACES.find(x=>x.id===p.p).name))}</button>`).join(', '):m.rep?esc(U('usedFor','Utilisé pour : '))+`<a href="${m.rep[0]}" target="_blank" rel="noopener">${esc(U(m.rep[1],m.rep[2]))}</a>`:m.note?esc(U(m.note[0],m.note[1])):''}</div>
+    <details><summary>${U('seeCode','Voir le code')}</summary>${codeBlock(m)}</details></article>`}).join('');
+}
+let curL='';$('#lf').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;curL=b.dataset.l;document.querySelectorAll('#lf button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderMeth(curL)});
+$('#meth').addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(b)goProj(b.dataset.goto)});
+let curIdx=0;
+function applyLang(l){
+  LANG=LANGS.includes(l)?l:'fr';const d=D();
+  document.documentElement.lang=LANG==='zh'?'zh-Hans':LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
+  document.title=(d&&d.title)||'Armel Kanhonou · Portfolio';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;el.innerHTML=(d&&d.ui&&d.ui[k]!=null)?d.ui[k]:FR[k]});
+  $('#zin').setAttribute('aria-label',U('zin','Zoomer'));$('#zout').setAttribute('aria-label',U('zout','Dézoomer'));
+  document.querySelectorAll('#langs .lb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
+  renderExps();renderMeth(curL);renderFilters();
+  document.querySelectorAll('video[data-v]').forEach(v=>{const n=v.dataset.v+(LANG==='fr'?' fr':''),s='video '+n+'.mp4';if(v.dataset.cur!==s){v.dataset.cur=s;v.pause();v.poster='affiche '+n+'.jpg';v.src=s;v.setAttribute('aria-label',v.closest('.pcard').querySelector('h3').textContent)}});
+  if(panelMode==='parcours')renderParcours();else if(curPlace){const tb=panel.querySelector('[data-tab][aria-selected=true]');renderPlace(curPlace,tb?+tb.dataset.tab:0)}else renderIndex();
+  if(world)world.htmlElementsData(PLACES.map(p=>Object.assign({},p)));markPins();
+  try{localStorage.setItem('lang',LANG)}catch(_){}
+  try{const u=new URL(location.href);if(LANG==='fr')u.searchParams.delete('lang');else u.searchParams.set('lang',LANG);history.replaceState(null,'',u)}catch(_){}
+}
+$('#langs').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)applyLang(b.dataset.lang)});
+applyLang(LANG);
+}
+</script>
+</body>
+</html>
